@@ -1,0 +1,17 @@
+{# breadcrumbs: list of {label, path} #}
+{% if breadcrumbs|length > 1 %}
+<nav class="container mx-auto px-4 py-4" aria-label="Breadcrumb">
+  <ol class="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+    {% for crumb in breadcrumbs %}
+      {% if not forloop.last %}
+        <li class="flex items-center">
+          <a href="{{ crumb.path }}" class="transition-colors hover:text-foreground">{{ crumb.label }}</a>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mx-2 shrink-0"><path d="m9 18 6-6-6-6"/></svg>
+        </li>
+      {% else %}
+        <li><span class="text-foreground">{{ crumb.label }}</span></li>
+      {% endif %}
+    {% endfor %}
+  </ol>
+</nav>
+{% endif %}

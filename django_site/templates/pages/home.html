@@ -1,0 +1,587 @@
+{% extends "base.html" %}
+{% block extra_head %}
+<script type="application/ld+json">{{ json_ld_org }}</script>
+<script type="application/ld+json">{{ json_ld_bc }}</script>
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-background">
+  {# Hero #}
+  <section class="flex min-h-screen items-center">
+    <div class="container mx-auto px-4">
+      <div class="mx-auto max-w-4xl text-center">
+        <h1 class="mb-6 text-4xl font-bold md:text-6xl">Курсы актёрского и ораторского мастерства в Москве</h1>
+        <p class="mb-8 text-xl text-muted-foreground">
+          Профессиональное обучение актёрскому мастерству и публичным выступлениям
+          в школе Казбека Меретукова. Преодолейте страх камеры и сцены,
+          научитесь уверенно выступать и играть.
+        </p>
+        <div class="mb-12 flex flex-col items-center gap-4">
+          <div class="flex w-full flex-col justify-center gap-4 sm:w-auto sm:flex-row">
+            <button type="button" onclick="document.getElementById('cta-section').scrollIntoView({behavior:'smooth'})" class="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90">Записаться на занятие</button>
+            <a href="{% url 'teacher' %}" class="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-md border border-input bg-background px-8 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground">О преподавателе</a>
+          </div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-8 text-sm text-muted-foreground">
+          <div class="flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>15+ лет опыта</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="fill-primary text-primary" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>{{ average_rating }} рейтинг</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            <span>250+ выпускников</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# Актёрское #}
+  <section class="py-32">
+    <div class="container mx-auto px-4">
+      <div class="mx-auto max-w-6xl">
+        <div class="flex flex-col items-start gap-8 lg:flex-row">
+          <div class="relative aspect-video w-full flex-shrink-0 overflow-hidden rounded-2xl bg-black shadow-2xl lg:w-[480px]">
+            <iframe class="absolute inset-0 h-full w-full border-0" src="https://player.vimeo.com/video/997327815?badge=0&autopause=0&player_id=0&app_id=58479" title="Курс актёрского мастерства" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" loading="lazy"></iframe>
+          </div>
+          <div>
+            <h2 class="mb-4 text-4xl font-bold md:text-5xl">Актёрское мастерство</h2>
+            <p class="mb-8 text-lg text-muted-foreground">
+              Профессиональный курс для тех, кто хочет работать в кино.
+              От актёрских тренингов до съёмки собственного короткометражного фильма.
+            </p>
+            <div class="mb-6 flex flex-col gap-3 sm:flex-row">
+              <div class="flex items-center gap-2 rounded-lg bg-card px-3 py-2 text-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-primary"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+                <span>Пробное: {{ trial_date }}</span>
+              </div>
+              <div class="flex items-center gap-2 rounded-lg bg-card px-3 py-2 text-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-primary"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                <span>Старт: {{ course_start_date }}</span>
+              </div>
+            </div>
+            <h3 class="mb-4 text-xl font-semibold">Чему вы научитесь:</h3>
+            <div class="mb-8 space-y-3">
+              {% for skill in acting_skills %}
+              <div class="flex items-start gap-3">
+                <div class="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-primary"><path d="M20 6 9 17l-5-5"/></svg>
+                </div>
+                <p class="text-muted-foreground">{{ skill }}</p>
+              </div>
+              {% endfor %}
+            </div>
+            {% url 'acting' as acting_details_url %}
+            {% include "includes/course_signup_row.html" with dialog_id="dlg-home-acting" source="home_acting" course="acting" title="Запись на курс актёрского мастерства" trigger_text="Записаться на курс" details_url=acting_details_url trial_date_raw=content.trial_date seats_left=seats_acting form_blurb="Оставьте номер телефона, и мы свяжемся с вами" %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# Ораторика #}
+  <section class="bg-card py-20">
+    <div class="container mx-auto px-4">
+      <div class="mx-auto max-w-6xl">
+        <div class="flex flex-col items-start gap-8 lg:flex-row-reverse">
+          <div class="relative aspect-video w-full flex-shrink-0 overflow-hidden rounded-2xl bg-black shadow-2xl lg:w-[480px]">
+            <iframe class="absolute inset-0 h-full w-full border-0" src="https://player.vimeo.com/video/997324695?badge=0&autopause=0&player_id=0&app_id=58479" title="Курс ораторского мастерства" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" loading="lazy"></iframe>
+          </div>
+          <div>
+            <h2 class="mb-4 text-4xl font-bold md:text-5xl">Ораторское мастерство</h2>
+            <p class="mb-8 text-lg text-muted-foreground">
+              Научитесь уверенно выступать на публике, влиять на аудиторию
+              и убеждать словом. Развитие голоса, дикции и харизмы.
+            </p>
+            <div class="mb-6 flex flex-col gap-3 sm:flex-row">
+              <div class="flex items-center gap-2 rounded-lg bg-background px-3 py-2 text-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-primary"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+                <span>Пробное: {{ oratory_trial_date }}</span>
+              </div>
+              <div class="flex items-center gap-2 rounded-lg bg-background px-3 py-2 text-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-primary"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                <span>Старт: {{ oratory_start_date }}</span>
+              </div>
+            </div>
+            <h3 class="mb-4 text-xl font-semibold">Чему вы научитесь:</h3>
+            <div class="mb-8 space-y-3">
+              {% for skill in oratory_skills %}
+              <div class="flex items-start gap-3">
+                <div class="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-primary"><path d="M20 6 9 17l-5-5"/></svg>
+                </div>
+                <p class="text-muted-foreground">{{ skill }}</p>
+              </div>
+              {% endfor %}
+            </div>
+            {% url 'oratory' as oratory_details_url %}
+            {% include "includes/course_signup_row.html" with dialog_id="dlg-home-oratory" source="home_oratory" course="oratory" title="Запись на курс ораторского мастерства" trigger_text="Записаться на курс" details_url=oratory_details_url trial_date_raw=content.oratory_trial_date seats_left=seats_oratory form_blurb="Оставьте номер телефона, и мы свяжемся с вами" %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# Визитки #}
+  <section class="py-32">
+    <div class="container mx-auto px-4">
+      <div class="mx-auto max-w-6xl">
+        <div class="flex flex-col items-start gap-8 lg:flex-row">
+          <div class="relative aspect-video w-full flex-shrink-0 overflow-hidden rounded-2xl bg-black shadow-2xl lg:w-[480px]">
+            <iframe class="absolute inset-0 h-full w-full border-0" src="https://player.vimeo.com/video/997321722?badge=0&autopause=0&player_id=0&app_id=58479" title="Актёрская визитка" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" loading="lazy"></iframe>
+          </div>
+          <div>
+            <h2 class="mb-4 text-4xl font-bold md:text-5xl">Актёрская визитка</h2>
+            <p class="mb-8 text-lg text-muted-foreground">
+              Обучение работе перед камерой и съёмка профессиональной актёрской
+              видеовизитки с режиссёром — инструмент для кастингов и продвижения в кино.
+            </p>
+            <div class="mb-6 flex flex-col gap-3 sm:flex-row">
+              <div class="flex items-center gap-2 rounded-lg bg-card px-3 py-2 text-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-primary"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                <span>Старт: {{ acting_cards_start_date }}</span>
+              </div>
+            </div>
+            <h3 class="mb-4 text-xl font-semibold">Чему вы научитесь:</h3>
+            <div class="mb-8 space-y-3">
+              {% for skill in acting_cards_skills %}
+              <div class="flex items-start gap-3">
+                <div class="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-primary"><path d="M20 6 9 17l-5-5"/></svg>
+                </div>
+                <p class="text-muted-foreground">{{ skill }}</p>
+              </div>
+              {% endfor %}
+            </div>
+            {% url 'acting_cards' as cards_details_url %}
+            {% include "includes/course_signup_row.html" with dialog_id="dlg-home-cards" source="home_acting_cards" course="acting-cards" title="Запись на съёмку актёрской визитки" trigger_text="Записаться" details_url=cards_details_url trial_date_raw=content.acting_cards_start_date seats_left=seats_cards details_label="Подробнее" form_blurb="Оставьте номер телефона, и мы свяжемся с вами" %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# ForWhomSection #}
+  <section class="px-4 py-12 md:px-4 md:py-20">
+    <div class="container mx-auto">
+      <h2 class="mb-3 text-balance text-center text-2xl font-bold leading-tight sm:text-3xl md:mb-4 md:text-4xl">
+        Актёрское искусство в Москве:
+        <span class="text-primary">кому подойдут занятия и как устроен курс</span>
+      </h2>
+      <p class="mx-auto mb-12 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground sm:text-base">
+        Занятия для взрослых, кто хочет уверенности, кадра и опоры режиссёра: от базовых упражнений до съёмки — в одной
+        логичной программе. Ниже — кому это откликается; структуру курса можно развернуть в программе.
+      </p>
+      <div class="grid gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
+        <div class="rounded-lg border bg-card text-card-foreground shadow-sm transition hover:shadow-lg">
+          <div class="flex flex-col space-y-1.5 p-6">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-primary"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3 class="text-2xl font-semibold leading-none tracking-tight">Побороть застенчивость</h3>
+          </div>
+          <div class="p-6 pt-0">
+            <p class="text-sm text-muted-foreground">Для тех, кто хочет стать более открытым, раскрепощённым и уверенным в общении</p>
+          </div>
+        </div>
+        <div class="rounded-lg border bg-card text-card-foreground shadow-sm transition hover:shadow-lg">
+          <div class="flex flex-col space-y-1.5 p-6">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-primary"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+            </div>
+            <h3 class="text-2xl font-semibold leading-none tracking-tight">Преодолеть страх камеры</h3>
+          </div>
+          <div class="p-6 pt-0">
+            <p class="text-sm text-muted-foreground">Научитесь естественно вести себя перед камерой и в кадре</p>
+          </div>
+        </div>
+        <div class="rounded-lg border bg-card text-card-foreground shadow-sm transition hover:shadow-lg">
+          <div class="flex flex-col space-y-1.5 p-6">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-primary"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <h3 class="text-2xl font-semibold leading-none tracking-tight">Стать актёром</h3>
+          </div>
+          <div class="p-6 pt-0">
+            <p class="text-sm text-muted-foreground">Мечтаете сниматься в кино и на ТВ? Начните путь к профессии с практического курса</p>
+          </div>
+        </div>
+        <div class="rounded-lg border bg-card text-card-foreground shadow-sm transition hover:shadow-lg">
+          <div class="flex flex-col space-y-1.5 p-6">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-primary"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
+            </div>
+            <h3 class="text-2xl font-semibold leading-none tracking-tight">Раскрыть потенциал</h3>
+          </div>
+          <div class="p-6 pt-0">
+            <p class="text-sm text-muted-foreground">Откройте творческие способности и научитесь выражать эмоции через актёрскую игру</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# CTA #}
+  <section id="cta-section" class="relative overflow-hidden bg-background px-4 py-12 md:px-4 md:py-20">
+    <div class="absolute inset-0 bg-gradient-to-br from-primary/10 via-primary/5 to-background"></div>
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute right-10 top-10 h-72 w-72 rounded-full bg-primary blur-3xl"></div>
+      <div class="absolute bottom-10 left-10 h-96 w-96 rounded-full bg-primary blur-3xl"></div>
+    </div>
+    <div class="relative z-10 container mx-auto max-w-5xl">
+      <div class="mb-12 text-center">
+        <h2 class="mb-4 text-3xl font-bold sm:text-4xl md:text-5xl">Начните прямо сейчас</h2>
+        <p class="text-lg text-muted-foreground">Запишитесь на пробное занятие по актёрскому или ораторскому мастерству</p>
+      </div>
+      <div class="grid items-center gap-8 md:grid-cols-2">
+        <div class="rounded-2xl border border-border/50 bg-card/80 p-6 shadow-xl backdrop-blur-sm md:rounded-3xl md:p-8">
+          <div class="mb-6">
+            <h3 class="mb-2 text-xl font-bold">Запишитесь на курс</h3>
+            <p class="text-sm text-muted-foreground">Укажите ваше имя и номер телефона</p>
+          </div>
+          <div class="rounded-xl border border-border/50 bg-card/90 p-4 shadow-lg backdrop-blur-md transition-all duration-300 sm:p-6 md:rounded-2xl md:p-8 lg:rounded-3xl">
+            {% include "includes/lead_form.html" with lead_source="home_cta" lead_course="" title="" description="" button_text="Отправить заявку" next_url=request.path %}
+          </div>
+          <div class="mt-6 flex items-center gap-2 text-xs text-muted-foreground">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Ваши данные защищены и не передаются третьим лицам</span>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div class="flex items-start gap-3">
+            <div class="mt-0.5 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-primary"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <h3 class="mb-1 font-semibold">Обучение от профессионалов</h3>
+              <p class="text-sm text-muted-foreground">Занятия с опытными актёрами и режиссёрами</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="mt-0.5 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-primary"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/><rect width="8" height="5" x="2" y="2" rx="1" ry="1"/></svg>
+            </div>
+            <div>
+              <h3 class="mb-1 font-semibold">Практический опыт</h3>
+              <p class="text-sm text-muted-foreground">Работа на камеру, съёмки и выступления на публике</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="mt-0.5 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-primary"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            </div>
+            <div>
+              <h3 class="mb-1 font-semibold">Сертификат об окончании</h3>
+              <p class="text-sm text-muted-foreground">Официальный документ после завершения курса</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# Gallery #}
+  <section class="px-4 py-12 md:px-4 md:py-20">
+    <div class="container mx-auto">
+      <h2 class="mb-3 text-center text-2xl font-bold sm:text-3xl md:mb-4 md:text-4xl">Фото с обучения</h2>
+      <p class="mx-auto mb-8 max-w-2xl text-center text-muted-foreground md:mb-12">Атмосфера занятий, работа на камеру и первые успехи наших студентов</p>
+      {% if gallery_for_json %}
+      {{ gallery_for_json|json_script:"home-gallery-data" }}
+      <div id="gallery-grid" class="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4"></div>
+      <dialog id="gallery-lightbox" class="max-h-[95vh] w-full max-w-4xl border-0 bg-black/95 p-0 text-foreground">
+        <div class="relative">
+          <img id="gallery-lightbox-img" src="" alt="" class="max-h-[85vh] w-full object-contain" />
+          <div id="gallery-lightbox-caption-wrap" class="absolute bottom-0 left-0 right-0 hidden bg-gradient-to-t from-black/80 to-transparent p-4">
+            <p id="gallery-lightbox-caption" class="text-center text-white"></p>
+          </div>
+          <button type="button" id="gallery-prev" class="absolute left-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-md bg-black/50 text-white hover:bg-black/70" aria-label="Предыдущее">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" id="gallery-next" class="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-md bg-black/50 text-white hover:bg-black/70" aria-label="Следующее">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <div class="absolute right-2 top-2">
+            <button type="button" id="gallery-close" class="flex h-10 w-10 items-center justify-center rounded-md bg-black/50 text-white hover:bg-black/70" aria-label="Закрыть">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+          <div id="gallery-counter" class="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-sm text-white"></div>
+        </div>
+      </dialog>
+      {% else %}
+      <div class="py-12 text-center text-muted-foreground">
+        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="mx-auto mb-4 opacity-30"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        <p>Галерея скоро появится</p>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  {# Reviews #}
+  <section id="reviews" class="bg-gradient-to-b from-background to-card/50 px-4 py-12 md:px-4 md:py-20">
+    <div class="container mx-auto">
+      <h2 class="mb-3 text-center text-2xl font-bold sm:text-3xl md:mb-4 md:text-4xl">Отзывы наших учеников</h2>
+      <p class="mx-auto mb-8 max-w-2xl text-center text-muted-foreground md:mb-12">Что говорят те, кто уже прошёл наши курсы</p>
+      {% if reviews %}
+      <div id="reviews-scroller" class="-mx-2 flex snap-x snap-mandatory gap-4 overflow-x-auto px-2 pb-2 md:gap-6">
+        {% for r in reviews %}
+        <div class="min-w-0 flex-[0_0_100%] snap-start md:flex-[0_0_calc(50%-12px)] lg:flex-[0_0_calc(33.333%-16px)]">
+          <div class="h-full rounded-lg border border-primary/10 bg-card/80 shadow-sm backdrop-blur-sm transition hover:border-primary/30">
+            <div class="flex flex-col space-y-1.5 p-6">
+              <div class="mb-4">
+                <div class="mb-3 flex items-center justify-between">
+                  <h3 class="text-lg font-semibold leading-none tracking-tight">{{ r.name }}</h3>
+                  <div class="rounded-full bg-primary/10 p-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="text-primary"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+                  </div>
+                </div>
+                <div class="flex gap-0.5">
+                  {% with rating=r.rating|default:5 %}
+                  {% for _ in "12345"|make_list %}
+                    {% if forloop.counter <= rating %}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" class="fill-primary text-primary"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    {% endif %}
+                  {% endfor %}
+                  {% endwith %}
+                </div>
+              </div>
+            </div>
+            <div class="p-6 pt-0">
+              <p class="text-sm italic leading-relaxed text-muted-foreground">"{{ r.text }}"</p>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="mt-8 flex justify-center gap-3">
+        <button type="button" onclick="document.getElementById('reviews-scroller').scrollBy({left:-320,behavior:'smooth'})" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-input bg-background hover:bg-accent hover:text-accent-foreground">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button type="button" onclick="document.getElementById('reviews-scroller').scrollBy({left:320,behavior:'smooth'})" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-input bg-background hover:bg-accent hover:text-accent-foreground">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+      {% else %}
+      <div class="py-12 text-center text-muted-foreground">
+        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="mx-auto mb-4 opacity-30"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <p>Отзывы скоро появятся</p>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  {# Team #}
+  <section id="team" class="bg-card px-4 py-12 md:px-4 md:py-20">
+    <div class="container mx-auto">
+      <h2 class="mb-3 text-center text-2xl font-bold sm:text-3xl md:mb-4 md:text-4xl">Наша команда</h2>
+      <p class="mx-auto mb-8 max-w-2xl text-center text-muted-foreground md:mb-12">Профессионалы с многолетним опытом, которые помогут вам раскрыть свой потенциал</p>
+      {% if team %}
+      <div class="mx-auto grid max-w-5xl gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {% for m in team %}
+        <div class="group overflow-hidden rounded-lg border bg-card text-card-foreground shadow-sm transition hover:shadow-xl">
+          <div class="aspect-square overflow-hidden bg-gradient-to-br from-primary/5 to-primary/20">
+            {% if m.photo_url %}
+            <img src="{{ m.photo_url }}" alt="{{ m.name }} — {{ m.role }}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy">
+            {% else %}
+            <div class="flex h-full w-full items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-primary/30"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            {% endif %}
+          </div>
+          <div class="flex flex-col space-y-1.5 p-6">
+            <h3 class="text-xl font-semibold leading-none tracking-tight">{{ m.name }}</h3>
+            <p class="text-sm font-semibold text-primary">{{ m.role }}</p>
+          </div>
+          {% if m.bio %}
+          <div class="p-6 pt-0">
+            <p class="line-clamp-3 text-sm text-muted-foreground">{{ m.bio }}</p>
+          </div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="py-12 text-center text-muted-foreground">
+        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="mx-auto mb-4 opacity-30"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <p>Информация о команде скоро появится</p>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  {# Blog #}
+  <section id="blog" class="bg-card px-4 py-12 md:px-4 md:py-20">
+    <div class="container mx-auto">
+      <h2 class="mb-8 text-center text-2xl font-bold sm:text-3xl md:mb-12 md:text-4xl">Блог</h2>
+      {% if blog %}
+      <div class="mb-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {% for post in blog %}
+        {% if post.slug %}
+        <a href="{% url 'blog_post' post.slug %}" class="group flex flex-col overflow-hidden rounded-lg border bg-card text-card-foreground shadow-sm no-underline transition hover:shadow-xl">
+          {% if post.image_url %}
+          <div class="aspect-video overflow-hidden">
+            <img src="{{ post.image_url }}" alt="{{ post.title }}" class="h-full w-full object-cover transition group-hover:scale-105">
+          </div>
+          {% elif post.image %}
+          <div class="aspect-video overflow-hidden">
+            <img src="{{ post.image }}" alt="{{ post.title }}" class="h-full w-full object-cover transition group-hover:scale-105">
+          </div>
+          {% endif %}
+          <div class="flex flex-1 flex-col p-6">
+            <h3 class="text-2xl font-semibold leading-none tracking-tight transition group-hover:text-primary">{{ post.title }}</h3>
+            <p class="mt-2 text-sm text-muted-foreground">{{ post.excerpt|default:'' }}</p>
+          </div>
+          <div class="mt-auto p-6 pt-0">
+            <span class="inline-flex w-full items-center justify-center rounded-md px-4 py-2 text-sm font-medium text-foreground transition group-hover:bg-primary/10">Читать статью
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ml-2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </div>
+        </a>
+        {% endif %}
+        {% endfor %}
+      </div>
+      <div class="text-center">
+        <a href="{% url 'blog' %}" class="group inline-flex h-11 items-center justify-center whitespace-nowrap rounded-md border border-input bg-background px-8 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground">Больше статей
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ml-2 transition group-hover:translate-x-1"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </a>
+      </div>
+      {% else %}
+      <div class="py-12 text-center text-muted-foreground">
+        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="mx-auto mb-4 opacity-30"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <p>Статьи скоро появятся</p>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  {# Contact #}
+  <section id="contacts" class="bg-background px-4 py-12 md:px-4 md:py-20">
+    <div class="container mx-auto">
+      <div class="mb-8 text-center md:mb-12">
+        <h2 class="mb-3 text-2xl font-bold sm:text-3xl md:mb-4 md:text-4xl">Контакты</h2>
+        <p class="text-center text-sm text-muted-foreground md:text-base">Свяжитесь с нами удобным способом</p>
+      </div>
+      <div class="mx-auto grid max-w-6xl gap-8 lg:grid-cols-2">
+        <div class="space-y-6">
+          <div class="rounded-xl border border-border/50 bg-card p-6">
+            <div class="flex items-start gap-4">
+              <div class="rounded-lg bg-primary/10 p-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-primary"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <h3 class="mb-2 font-semibold">Телефон</h3>
+                <a href="tel:{{ phone|cut:' '|cut:'-'|cut:'('|cut:')' }}" class="text-muted-foreground transition hover:text-primary">{{ phone }}</a>
+              </div>
+            </div>
+          </div>
+          <div class="rounded-xl border border-border/50 bg-card p-6">
+            <div class="flex items-start gap-4">
+              <div class="rounded-lg bg-primary/10 p-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-primary"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <h3 class="mb-2 font-semibold">Адрес</h3>
+                <p class="text-muted-foreground">{{ address }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="rounded-xl border border-border/50 bg-card p-6">
+            <div class="flex items-start gap-4">
+              <div class="rounded-lg bg-primary/10 p-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-primary"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <h3 class="mb-2 font-semibold">Режим работы</h3>
+                <p class="text-muted-foreground">{{ working_hours }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="rounded-xl border border-border/50 bg-primary/5 p-6">
+            <h3 class="mb-4 text-lg font-bold">Запишитесь на пробное занятие</h3>
+            <p class="mb-4 text-sm text-muted-foreground">Оставьте заявку, и мы свяжемся с вами для уточнения деталей</p>
+            <button type="button" onclick="document.getElementById('dlg-contact-phone').showModal()" class="inline-flex h-10 w-full items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90">Оставить заявку</button>
+          </div>
+        </div>
+        <div class="relative min-h-[400px] overflow-hidden rounded-xl lg:h-full">
+          <iframe class="absolute inset-0 h-full w-full border-0" src="https://yandex.ru/map-widget/v1/?um=constructor%3A09c1aac3e1943f51198d94201d94d3d89db9eabc6caae19fa171fc991556a8ae&source=constructorLink" title="Карта расположения" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<dialog id="dlg-contact-phone" class="fixed left-1/2 top-1/2 z-[200] w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg border bg-background p-6 shadow-lg">
+  <button type="button" class="absolute right-4 top-4 opacity-70 hover:opacity-100" onclick="this.closest('dialog').close()" aria-label="Закрыть">✕</button>
+  <h2 class="mb-2 pr-8 text-lg font-semibold">Записаться</h2>
+  <p class="mb-4 text-sm text-muted-foreground">Оставьте номер телефона</p>
+  <form method="post" action="{% url 'lead_submit' %}" class="space-y-3">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.path }}">
+    <input type="hidden" name="source" value="contact_section">
+    <input name="phone" type="tel" required class="flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm" placeholder="+7 (___) ___-__-__" autocomplete="tel">
+    <button type="submit" class="w-full rounded-md bg-primary py-2 text-sm font-medium text-primary-foreground">Отправить</button>
+  </form>
+</dialog>
+{% endblock %}
+
+{% block extra_body %}
+{% if gallery_for_json %}
+<script>
+(function () {
+  var dataEl = document.getElementById('home-gallery-data');
+  var grid = document.getElementById('gallery-grid');
+  var dlg = document.getElementById('gallery-lightbox');
+  if (!dataEl || !grid || !dlg) return;
+  var items = [];
+  try { items = JSON.parse(dataEl.textContent || '[]'); } catch (e) { return; }
+  if (!items.length) return;
+  var idx = 0;
+  var imgEl = document.getElementById('gallery-lightbox-img');
+  var capWrap = document.getElementById('gallery-lightbox-caption-wrap');
+  var capEl = document.getElementById('gallery-lightbox-caption');
+  var ctr = document.getElementById('gallery-counter');
+  function altText(c) {
+    return c || 'Курсы актерского мастерства Москва — занятия актерским мастерством на занятиях школы';
+  }
+  items.forEach(function (it, i) {
+    var cell = document.createElement('button');
+    cell.type = 'button';
+    cell.className = 'aspect-square cursor-pointer overflow-hidden rounded-lg group text-left border-0 bg-transparent p-0';
+    var im = document.createElement('img');
+    im.src = it.url;
+    im.alt = altText(it.caption);
+    im.className = 'h-full w-full object-cover transition-transform duration-300 group-hover:scale-110';
+    im.loading = 'lazy';
+    cell.appendChild(im);
+    cell.addEventListener('click', function () { idx = i; openLb(); });
+    grid.appendChild(cell);
+  });
+  function openLb() {
+    var it = items[idx];
+    imgEl.src = it.url;
+    imgEl.alt = altText(it.caption);
+    if (it.caption) { capEl.textContent = it.caption; capWrap.classList.remove('hidden'); }
+    else { capWrap.classList.add('hidden'); }
+    ctr.textContent = (idx + 1) + ' / ' + items.length;
+    dlg.showModal();
+  }
+  function step(d) {
+    idx = (idx + d + items.length) % items.length;
+    var it = items[idx];
+    imgEl.src = it.url;
+    imgEl.alt = altText(it.caption);
+    if (it.caption) { capEl.textContent = it.caption; capWrap.classList.remove('hidden'); }
+    else { capWrap.classList.add('hidden'); }
+    ctr.textContent = (idx + 1) + ' / ' + items.length;
+  }
+  document.getElementById('gallery-prev').addEventListener('click', function () { step(-1); });
+  document.getElementById('gallery-next').addEventListener('click', function () { step(1); });
+  document.getElementById('gallery-close').addEventListener('click', function () { dlg.close(); });
+})();
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block extra_head %}
+<script type="application/ld+json">{{ json_ld_course }}</script>
+<script type="application/ld+json">{{ json_ld_person }}</script>
+<script type="application/ld+json">{{ json_ld_reviews }}</script>
+<script type="application/ld+json">{{ json_ld_faq }}</script>
+<script type="application/ld+json">{{ json_ld_bc }}</script>
+{% endblock %}
+{% block content %}
+<div class="min-h-screen bg-background text-foreground">
+  {% include "includes/breadcrumbs.html" %}
+
+  <section class="relative flex min-h-[85vh] items-center overflow-hidden pt-20 pb-32 md:min-h-[90vh] md:pt-32 md:pb-40">
+    <div class="absolute inset-0">
+      <img src="https://cdn.poehali.dev/projects/d006fe31-f11a-48d3-ba82-54149e58d318/files/0c090e0f-2880-4f27-8c3e-d4c43afc5fda.jpg" alt="Курсы актёрского мастерства в Москве" class="h-full w-full object-cover" width="1600" height="900" fetchpriority="high">
+      <div class="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-background/70"></div>
+      <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-b from-transparent to-card"></div>
+    </div>
+    <div class="container relative z-10 mx-auto">
+      <div class="max-w-4xl lg:max-w-5xl">
+        <h1 class="mb-4 text-3xl font-bold leading-tight sm:text-4xl md:mb-6 md:text-5xl lg:text-7xl">Курс актёрского мастерства в Москве от 3000 руб! 3 месяца</h1>
+        <p class="mb-3 text-base text-muted-foreground sm:text-lg md:mb-4 md:text-xl lg:text-2xl">Запишитесь на пробное занятие по актерскому мастерству</p>
+        <p class="mb-6 text-sm text-muted-foreground sm:text-base md:mb-8 md:text-lg">Профессиональное обучение от режиссёра Казбека Меретукова. Преодолейте страх камеры, обретите уверенность и снимите своё кино с прослушиванием.</p>
+        <div class="mb-6 flex flex-col gap-3 sm:flex-row md:mb-8 md:gap-4">
+          <div class="flex items-center gap-2 rounded-lg bg-card/80 px-3 py-2 text-sm backdrop-blur-sm md:text-base">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 text-primary"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            <span class="whitespace-nowrap">Пробное: {{ trial_date }}</span>
+          </div>
+          <div class="flex items-center gap-2 rounded-lg bg-card/80 px-3 py-2 text-sm backdrop-blur-sm md:text-base">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 text-primary"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span class="whitespace-nowrap">Старт: {{ course_start_date }}</span>
+          </div>
+          <div class="flex items-center gap-2 rounded-lg bg-card/80 px-3 py-2 text-sm backdrop-blur-sm md:text-base">
+            <span class="text-muted-foreground">Осталось мест на пробное:</span>
+            <span class="font-semibold text-primary">{{ seats_acting }}</span>
+          </div>
+        </div>
+        <div class="inline-flex max-w-md flex-col gap-3">
+          {% include "includes/lead_form.html" with lead_source="hero_acting" lead_course="acting" title="Запись на пробное занятие" description="Оставьте номер — перезвоним." button_text="Записаться на пробный урок" next_url=request.path %}
+          <a href="{{ acting_tg }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 items-center justify-center rounded-md border border-border/50 bg-card/80 px-6 text-sm font-medium backdrop-blur-sm transition hover:bg-accent">Написать в Telegram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="-mt-24 bg-card px-4 pt-24 pb-12 md:-mt-32 md:pt-32 md:pb-20">
+    <div class="container mx-auto">
+      <div class="mb-8 text-center md:mb-12">
+        <h2 class="mb-4 text-3xl font-bold sm:text-4xl md:text-5xl">Что вам мешает стать <span class="text-primary">актёром?</span></h2>
+        <p class="mx-auto max-w-3xl text-lg text-muted-foreground md:text-xl">Узнайте, как за 3 месяца преодолеть страх и выйти на сцену</p>
+      </div>
+      <div class="relative aspect-video w-full overflow-hidden shadow-2xl md:mx-auto md:max-w-4xl md:rounded-xl">
+        <iframe class="absolute inset-0 h-full w-full border-0" src="https://player.vimeo.com/video/997327815?h=da8107aa0b" title="Видео о курсе" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  {% include "includes/for_whom_block.html" %}
+
+  <section class="px-4 py-12 md:px-4 md:py-20">
+    <div class="container mx-auto max-w-xl">
+      <h2 class="mb-6 text-center text-2xl font-bold">Запись на курс</h2>
+      {% include "includes/lead_form.html" with lead_source="acting_lead_1" lead_course="acting" title="" description="" button_text="Отправить заявку" next_url=request.path %}
+    </div>
+  </section>
+
+  <section id="modules" class="bg-card px-4 py-12 md:px-4 md:py-20">
+    <div class="container mx-auto">
+      <h2 class="mb-3 text-center text-2xl font-bold sm:text-3xl md:mb-4 md:text-4xl">Программа курса</h2>
+      <p class="mb-8 text-center text-sm text-muted-foreground md:mb-12 md:text-base">Модули от базы до съёмок</p>
+      {% if modules %}
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {% for module in modules %}
+        <div class="flex flex-col overflow-hidden rounded-lg border border-border/50 bg-card text-card-foreground shadow-sm transition hover:shadow-xl">
+          <div class="p-6">
+            <div class="mb-4 aspect-video overflow-hidden rounded-lg bg-muted">
+              {% if module.image_url %}
+              <img src="{{ module.image_url }}" alt="{{ module.title }}" class="h-full w-full object-cover" loading="lazy">
+              {% else %}
+              <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/20 to-primary/5 text-6xl font-bold text-primary/30">{{ forloop.counter }}</div>
+              {% endif %}
+            </div>
+            <h3 class="text-xl font-semibold">{{ module.title }}</h3>
+          </div>
+          <div class="flex flex-1 flex-col space-y-4 p-6 pt-0">
+            <ul class="flex-1 space-y-2 text-sm text-muted-foreground">
+              {% for line in module.description_lines %}
+              <li class="flex gap-2"><span class="text-primary">•</span><span>{{ line }}</span></li>
+              {% empty %}
+              <li>{{ module.description|default:'' }}</li>
+              {% endfor %}
+            </ul>
+            {% if module.result %}
+            <div class="mt-auto flex min-h-[100px] flex-col justify-center rounded-lg bg-primary/5 px-4 py-3">
+              <p class="mb-2 text-xs font-bold uppercase tracking-wider text-primary">Результат модуля</p>
+              <p class="text-sm font-semibold leading-relaxed">{{ module.result }}</p>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="text-center text-muted-foreground">Программа уточняется — оставьте заявку, пришлём план.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="px-4 py-12 md:px-4 md:py-20">
+    <div class="container mx-auto">
+      <div class="rounded-2xl bg-gradient-to-r from-primary/10 to-primary/5 p-6 text-center md:rounded-3xl md:p-12">
+        <h2 class="mb-4 text-2xl font-bold sm:text-3xl md:mb-6 md:text-4xl lg:text-5xl">По итогу курса вы снимете своё <span class="text-primary">собственное кино</span></h2>
+        <p class="mx-auto mb-6 max-w-3xl text-base text-muted-foreground md:text-xl lg:text-2xl">Свет, камера, мотор — короткометражка с вами в главной роли.</p>
+        <div class="relative mx-auto aspect-video w-full max-w-3xl overflow-hidden rounded-xl shadow-2xl">
+          <iframe class="absolute inset-0 h-full w-full border-0" src="https://player.vimeo.com/video/997328344?h=0d19d04d2a" title="Снимите своё кино" allow="fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-4 py-12 md:px-4 md:py-20">
+    <div class="container mx-auto max-w-xl">
+      {% include "includes/lead_form.html" with lead_source="acting_lead_2" lead_course="acting" title="Запись на курс" description="" button_text="Отправить заявку" next_url=request.path %}
+    </div>
+  </section>
+
+  <section id="about" class="relative overflow-hidden bg-gradient-to-br from-primary/5 via-background to-primary/5 px-4 py-12 md:px-4 md:py-20">
+    <div class="container relative z-10 mx-auto">
+      <div class="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2 md:gap-16">
+        <div class="relative h-[350px] overflow-hidden rounded-2xl shadow-2xl md:h-[550px]">
+          <img src="https://st.business-key.com/i/files/45470/2024/02/1707986927.jpg" alt="Казбек Меретуков" class="h-full w-full object-cover" loading="lazy">
+        </div>
+        <div class="space-y-6">
+          <h2 class="text-3xl font-bold sm:text-4xl md:text-5xl">{{ content.acting_about_name|default:"Казбек Меретуков" }}</h2>
+          <div class="space-y-6">
+            <div>
+              <h3 class="mb-2 text-lg font-semibold text-primary md:text-xl">{{ content.acting_about_title_0|default:"Режиссёр-постановщик телесериалов" }}</h3>
+              <p class="text-base leading-relaxed text-foreground/90">{{ content.acting_about_text_0|default:"Режиссёр-постановщик на сериальных проектах разных форматов и жанров." }}</p>
+            </div>
+            <div>
+              <h3 class="mb-2 text-lg font-semibold text-primary md:text-xl">{{ content.acting_about_title_1|default:"Образование и квалификация" }}</h3>
+              <p class="text-base leading-relaxed text-foreground/90">{{ content.acting_about_text_1|default:"ГИТИС, ВГИК, курсы повышения квалификации." }}</p>
+            </div>
+            <div>
+              <h3 class="mb-2 text-lg font-semibold text-primary md:text-xl">{{ content.acting_about_title_2|default:"Художественный руководитель" }}</h3>
+              <p class="text-base leading-relaxed text-foreground/90">{{ content.acting_about_text_2|default:"Теленовелла «Обручальное кольцо» — победитель ТЕФИ-2012." }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% include "includes/course_page_tail.html" %}
+</div>
+{% endblock %}
+{% block extra_body %}
+{% include "includes/course_gallery_script.html" %}
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block extra_head %}
+<script type="application/ld+json">{{ json_ld_webpage }}</script>
+<script type="application/ld+json">{{ json_ld_bc }}</script>
+{% endblock %}
+{% block content %}
+<div class="min-h-screen bg-background text-foreground">
+  {% include "includes/breadcrumbs.html" %}
+
+  <section class="relative flex min-h-[85vh] items-center overflow-hidden pt-20 pb-32 md:min-h-[90vh] md:pt-32 md:pb-40">
+    <div class="absolute inset-0">
+      <img src="https://cdn.poehali.dev/projects/d006fe31-f11a-48d3-ba82-54149e58d318/files/0c090e0f-2880-4f27-8c3e-d4c43afc5fda.jpg" alt="Пробное занятие по актёрскому мастерству" class="h-full w-full object-cover" width="1600" height="900" fetchpriority="high">
+      <div class="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-background/70"></div>
+      <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-b from-transparent to-card"></div>
+    </div>
+    <div class="container relative z-10 mx-auto">
+      <div class="max-w-4xl lg:max-w-5xl">
+        <p class="mb-4 text-sm font-medium text-primary">
+          <a href="{% url 'acting' %}" class="inline-flex items-center gap-1 hover:underline">← Полная программа курса актёрского мастерства</a>
+        </p>
+        <h1 class="mb-4 text-3xl font-bold leading-tight sm:text-4xl md:mb-6 md:text-5xl lg:text-7xl">Пробное занятие по актерскому мастерству в Москве!</h1>
+        <p class="mb-6 text-sm text-muted-foreground sm:text-base md:mb-8 md:text-lg">На занятии вы познакомитесь с преподавателем и группой, узнаете рабочие приёмы актёрского мастерства и поймёте, подходит ли вам формат.</p>
+        <div class="mb-6 flex flex-col gap-3 sm:flex-row md:mb-8 md:gap-4">
+          <div class="flex items-center gap-2 rounded-lg bg-card/80 px-3 py-2 text-sm backdrop-blur-sm md:text-base">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 text-primary"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            <span class="whitespace-nowrap">Пробное: {{ trial_date }}</span>
+          </div>
+          <div class="flex items-center gap-2 rounded-lg bg-card/80 px-3 py-2 text-sm backdrop-blur-sm md:text-base">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 text-primary"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span class="whitespace-nowrap">Старт курса: {{ course_start_date }}</span>
+          </div>
+          <div class="flex items-center gap-2 rounded-lg bg-card/80 px-3 py-2 text-sm backdrop-blur-sm md:text-base">
+            <span class="text-muted-foreground">Мест на пробное:</span>
+            <span class="font-semibold text-primary">{{ seats_acting }}</span>
+          </div>
+        </div>
+        <div class="inline-flex max-w-md flex-col gap-3">
+          {% include "includes/lead_form.html" with lead_source="hero_acting_trial" lead_course="acting" title="Запись на пробное занятие" description="" button_text="Записаться на пробное занятие" next_url=request.path %}
+          <a href="{{ acting_tg }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 items-center justify-center rounded-md border border-border/50 bg-card/80 px-6 text-sm font-medium backdrop-blur-sm transition hover:bg-accent">Написать в Telegram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="-mt-24 bg-card px-4 pt-24 pb-12 md:-mt-32 md:pt-32 md:pb-20">
+    <div class="container mx-auto">
+      <div class="mb-8 text-center md:mb-12">
+        <h2 class="mb-4 text-3xl font-bold sm:text-4xl md:text-5xl">Что вам мешает стать <span class="text-primary">актёром?</span></h2>
+        <p class="mx-auto max-w-3xl text-lg text-muted-foreground md:text-xl">Узнайте, как за 3 месяца преодолеть страх и выйти на сцену</p>
+      </div>
+      <div class="relative aspect-video w-full overflow-hidden shadow-2xl md:mx-auto md:max-w-4xl md:rounded-xl">
+        <iframe class="absolute inset-0 h-full w-full border-0" src="https://player.vimeo.com/video/997327815?h=da8107aa0b" title="Видео о курсе" allow="fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  {% include "includes/for_whom_block.html" %}
+
+  <section class="px-4 py-12 md:px-4 md:py-20">
+    <div class="container mx-auto max-w-xl">
+      <h2 class="mb-6 text-center text-2xl font-bold">Запись на пробное</h2>
+      {% include "includes/lead_form.html" with lead_source="acting_probnoe_lead" lead_course="acting" title="" description="" button_text="Отправить заявку" next_url=request.path %}
+    </div>
+  </section>
+
+  {% include "includes/course_page_tail.html" %}
+</div>
+{% endblock %}
+{% block extra_body %}
+{% include "includes/course_gallery_script.html" %}
+{% endblock %}

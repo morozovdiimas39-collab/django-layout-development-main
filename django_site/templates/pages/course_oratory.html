@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block extra_head %}
+<script type="application/ld+json">{{ json_ld_bc }}</script>
+{% endblock %}
+{% block content %}
+<div class="min-h-screen bg-background text-foreground">
+  {% include "includes/breadcrumbs.html" %}
+
+  <section class="relative flex min-h-[85vh] items-center overflow-hidden pt-20 pb-0 md:min-h-[90vh] md:pt-32">
+    <div class="absolute inset-0">
+      <img src="https://cdn.poehali.dev/projects/d006fe31-f11a-48d3-ba82-54149e58d318/files/829de8e6-6182-458d-9aa3-3afb8faa0acc.jpg" alt="Курс ораторского мастерства" class="h-full w-full object-cover" width="1600" height="900" fetchpriority="high">
+      <div class="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-background/70"></div>
+      <div class="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-background to-transparent md:h-64"></div>
+    </div>
+    <div class="container relative z-10 mx-auto pb-16">
+      <div class="max-w-4xl lg:max-w-5xl">
+        <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-border/50 bg-primary/10 px-3 py-1.5 text-sm font-semibold text-primary backdrop-blur-sm md:mb-6 md:px-4 md:py-2 md:text-base">
+          <span>Курс с Ольгой Штерц</span>
+        </div>
+        <h1 class="mb-4 text-3xl font-bold leading-tight sm:text-4xl md:mb-6 md:text-5xl lg:text-7xl">Курс ораторского мастерства в Москве от 3000 руб!</h1>
+        <p class="mb-3 text-base text-muted-foreground sm:text-lg md:mb-4 md:text-xl lg:text-2xl">Запишитесь на пробное занятие по ораторскому мастерству</p>
+        <p class="mb-6 max-w-3xl text-sm text-muted-foreground sm:text-base md:mb-8 md:text-lg">Публичные выступления, голос и дикция — уверенно и без зажимов.</p>
+        <div class="mb-6 flex flex-col gap-3 sm:flex-row md:mb-8 md:gap-4">
+          <div class="flex items-center gap-2 rounded-lg bg-card/80 px-3 py-2 text-sm backdrop-blur-sm md:text-base">
+            <span class="whitespace-nowrap">Пробное: {{ oratory_trial_date }}</span>
+          </div>
+          <div class="flex items-center gap-2 rounded-lg bg-card/80 px-3 py-2 text-sm backdrop-blur-sm md:text-base">
+            <span class="whitespace-nowrap">Старт: {{ oratory_start_date }}</span>
+          </div>
+        </div>
+        <div class="inline-flex max-w-md flex-col gap-3">
+          {% include "includes/lead_form.html" with lead_source="hero_oratory" lead_course="oratory" title="Запись на пробное" description="" button_text="Записаться" next_url=request.path %}
+          <a href="{{ oratory_tg }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 items-center justify-center rounded-md border border-border/50 bg-card/80 px-6 text-sm font-medium backdrop-blur-sm transition hover:bg-accent">Написать в Telegram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="bg-gradient-to-b from-transparent via-background/50 to-card/30 px-4 py-12 md:px-4 md:py-20">
+    <div class="container mx-auto">
+      <h2 class="mb-10 text-center text-2xl font-bold sm:text-3xl md:text-5xl">Чему вы <span class="text-primary">научитесь</span></h2>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {% for s in oratory_skills %}
+        <div class="rounded-lg border border-border/50 bg-card/80 p-6 shadow-sm">
+          <p class="text-sm leading-relaxed text-muted-foreground md:text-base">{{ s }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-card/30 px-4 py-12 md:px-4 md:py-20">
+    <div class="container mx-auto">
+      <h2 class="mb-8 text-center text-2xl font-bold sm:text-3xl md:text-5xl">Для кого <span class="text-primary">этот курс?</span></h2>
+      <div class="mb-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-2xl border border-border/50 bg-card/50 p-6 backdrop-blur-sm">
+          <h3 class="mb-2 text-xl font-bold">Для карьеры</h3>
+          <p class="text-sm text-muted-foreground">Руководители и предприниматели — вдохновлять команду и убеждать партнёров.</p>
+        </div>
+        <div class="rounded-2xl border border-border/50 bg-card/50 p-6 backdrop-blur-sm">
+          <h3 class="mb-2 text-xl font-bold">Для презентаций</h3>
+          <p class="text-sm text-muted-foreground">Питчи, защиты проектов, конференции — структура и подача.</p>
+        </div>
+        <div class="rounded-2xl border border-border/50 bg-card/50 p-6 backdrop-blur-sm">
+          <h3 class="mb-2 text-xl font-bold">Побороть страх</h3>
+          <p class="text-sm text-muted-foreground">Волнение перед аудиторией — работаем пошагово.</p>
+        </div>
+        <div class="rounded-2xl border border-border/50 bg-card/50 p-6 backdrop-blur-sm">
+          <h3 class="mb-2 text-xl font-bold">Харизма</h3>
+          <p class="text-sm text-muted-foreground">Говорить ярко и запоминающееся в любой ситуации.</p>
+        </div>
+      </div>
+      <div class="mx-auto max-w-xl">
+        {% include "includes/lead_form.html" with lead_source="oratory_for_whom" lead_course="oratory" title="Записаться" description="" button_text="Отправить" next_url=request.path %}
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="bg-card px-4 py-12 md:px-4 md:py-20">
+    <div class="container mx-auto max-w-6xl">
+      <div class="grid items-center gap-8 md:grid-cols-2 md:gap-12">
+        <div class="relative order-2 h-[400px] overflow-hidden rounded-2xl md:order-1 md:h-[600px]">
+          <img src="https://optim.tildacdn.com/tild3739-6336-4831-b839-306464353966/-/resize/400x/-/format/webp/photo_2025-09-19_13-.jpg.webp" alt="Ольга Штерц" class="h-full w-full object-cover" loading="lazy">
+        </div>
+        <div class="order-1 md:order-2">
+          <h2 class="mb-3 text-3xl font-bold sm:text-4xl md:text-5xl">Ольга Штерц</h2>
+          <p class="mb-6 text-base font-semibold text-primary md:text-lg">Актриса, педагог, преподаватель ораторского искусства и техники речи</p>
+          <p class="mb-6 text-sm text-muted-foreground md:text-base">Под руководством преподавателя вы освоите основы техник речи, разовьёте голос, снимете зажимы и обретёте уверенность перед публикой.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="program" class="px-4 py-12 md:px-4 md:py-20">
+    <div class="container mx-auto">
+      <h2 class="mb-3 text-center text-2xl font-bold sm:text-3xl md:mb-4 md:text-4xl">Программа курса</h2>
+      <p class="mb-8 text-center text-sm text-muted-foreground md:mb-12 md:text-base">Модули ораторского курса</p>
+      {% if modules %}
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 md:gap-8">
+        {% for module in modules %}
+        <div class="flex flex-col overflow-hidden rounded-lg border border-border/50 bg-card shadow-sm transition hover:shadow-xl">
+          <div class="p-6 pb-3">
+            {% if module.image_url %}
+            <div class="mb-4 aspect-video overflow-hidden rounded-lg">
+              <img src="{{ module.image_url }}" alt="{{ module.title }}" class="h-full w-full object-cover" loading="lazy">
+            </div>
+            {% else %}
+            <div class="mb-4 flex aspect-video items-center justify-center rounded-lg bg-gradient-to-br from-primary/20 to-primary/5 text-6xl font-bold text-primary/30">{{ forloop.counter }}</div>
+            {% endif %}
+            <h3 class="text-lg font-semibold md:text-xl">{{ module.title }}</h3>
+          </div>
+          <div class="flex flex-1 flex-col space-y-4 p-6 pt-0">
+            <ul class="flex-1 space-y-2 text-sm text-muted-foreground md:text-base">
+              {% for line in module.description_lines %}
+              <li class="flex gap-2"><span class="text-primary">•</span><span>{{ line }}</span></li>
+              {% empty %}
+              <li>{{ module.description }}</li>
+              {% endfor %}
+            </ul>
+            {% if module.result %}
+            <div class="mt-auto flex min-h-[100px] flex-col justify-center rounded-lg bg-primary/5 px-4 py-3">
+              <p class="mb-2 text-xs font-bold uppercase tracking-wider text-primary">Результат модуля</p>
+              <p class="text-sm font-semibold leading-relaxed">{{ module.result }}</p>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="bg-card px-4 py-12 md:px-4 md:py-20">
+    <div class="container mx-auto">
+      <div class="mb-8 rounded-2xl bg-gradient-to-r from-primary/10 to-primary/5 p-6 text-center md:mb-12 md:rounded-3xl md:p-12">
+        <h2 class="mb-3 text-2xl font-bold sm:text-3xl md:text-4xl lg:text-5xl">Результаты, которые <span class="text-primary">вы получите</span></h2>
+        <p class="mx-auto max-w-3xl text-base text-muted-foreground md:text-xl">Уверенность на сцене, голос, структура речи и работа с аудиторией.</p>
+      </div>
+      <div class="relative mx-auto mb-12 aspect-video max-w-4xl overflow-hidden rounded-xl shadow-2xl">
+        <iframe class="absolute inset-0 h-full w-full border-0" src="https://player.vimeo.com/video/997324695?h=b0c5654470" title="Результаты курса" allow="fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+      <div class="mx-auto max-w-xl">
+        {% include "includes/lead_form.html" with lead_source="oratory_results" lead_course="oratory" title="" description="" button_text="Записаться" next_url=request.path %}
+      </div>
+    </div>
+  </section>
+
+  {% include "includes/course_reviews_section.html" %}
+  {% include "includes/course_oratory_pricing.html" %}
+  {% include "includes/course_gallery_section.html" %}
+  {% include "includes/course_blog_section.html" %}
+
+  <section class="px-4 py-12 md:px-4 md:py-20">
+    <div class="container mx-auto max-w-2xl text-center">
+      <h2 class="mb-4 text-2xl font-bold md:text-3xl">Готовы говорить убедительно?</h2>
+      <p class="mb-6 text-muted-foreground">Оставьте заявку или позвоните — подберём формат.</p>
+      <button type="button" onclick="document.getElementById('dlg-contact-phone').showModal()" class="inline-flex h-11 items-center justify-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground hover:bg-primary/90">Связаться с нами</button>
+    </div>
+  </section>
+
+  {% include "includes/course_contact_section.html" %}
+</div>
+{% endblock %}
+{% block extra_body %}
+{% include "includes/course_gallery_script.html" %}
+{% endblock %}

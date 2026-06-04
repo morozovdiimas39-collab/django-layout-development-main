@@ -25,3 +25,10 @@ dist-ssr
 *.sw?
 builds
 api-gateway-generated.yaml
+
+# Django (django_site/)
+django_site/.venv/
+django_site/db.sqlite3
+django_site/staticfiles/
+django_site/**/__pycache__/
+django_site/**/*.pyc

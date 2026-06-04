@@ -1,0 +1,6 @@
+# Django 5.x требует Python 3.10+. На Python 3.9 и ниже используйте эту строку (4.2 LTS).
+Django>=4.2,<5
+gunicorn>=21.2
+psycopg[binary]>=3.1
+dj-database-url>=2.1,<3
+bleach>=6.1

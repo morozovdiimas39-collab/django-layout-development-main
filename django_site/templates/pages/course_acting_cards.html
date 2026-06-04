@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% block extra_head %}
+<script type="application/ld+json">{{ json_ld_bc }}</script>
+{% endblock %}
+{% block content %}
+<div class="min-h-screen bg-background text-foreground">
+  {% include "includes/breadcrumbs.html" %}
+
+  <section class="relative overflow-hidden pt-20 pb-12 md:pt-32 md:pb-20">
+    <div class="absolute inset-0">
+      <img src="https://cdn.poehali.dev/projects/d006fe31-f11a-48d3-ba82-54149e58d318/files/113b63f7-1328-48bd-9802-5a7d977df621.jpg" alt="Актёрские визитки" class="h-full w-full object-cover" width="1600" height="900" fetchpriority="high">
+      <div class="absolute inset-x-0 bottom-0 h-96 bg-gradient-to-b from-transparent via-background/60 to-card"></div>
+    </div>
+    <div class="container relative z-10 mx-auto text-center">
+      <div class="mx-auto mb-12 max-w-4xl">
+        <h1 class="mb-6 text-4xl font-bold md:text-6xl">Обучение и съёмка<br><span class="text-primary">актёрских визиток с режиссёром</span></h1>
+        <p class="mb-6 text-lg text-muted-foreground md:text-xl">Режиссёр Казбек Меретуков — работа перед камерой и запись визитки в 4K.</p>
+        <div class="mb-8 flex justify-center">
+          <div class="flex items-center gap-2 rounded-lg bg-card/80 px-4 py-2 text-sm backdrop-blur-sm">
+            <span>Старт: {{ acting_cards_start_date }}</span>
+            <span class="text-muted-foreground">·</span>
+            <span class="font-semibold text-primary">Мест: {{ seats_cards }}</span>
+          </div>
+        </div>
+        <div class="mx-auto flex max-w-md flex-col items-center gap-3">
+          {% include "includes/lead_form.html" with lead_source="acting_cards_hero" lead_course="acting-cards" title="Запись на съёмку" description="Оставьте номер — перезвоним." button_text="Записаться на съёмку" next_url=request.path %}
+          <a href="{{ cards_tg }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 w-full max-w-md items-center justify-center rounded-md border border-border/50 bg-card/80 text-sm font-medium backdrop-blur-sm transition hover:bg-accent">Telegram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-card py-20">
+    <div class="container mx-auto px-4">
+      <h2 class="mb-12 text-center text-3xl font-bold md:text-5xl">Если возникнет проблема с</h2>
+      <div class="mx-auto grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div class="rounded-lg border border-border/50 bg-card p-6 shadow-sm transition hover:shadow-lg">
+          <h3 class="mb-3 text-xl font-bold">Наигрышем перед камерой</h3>
+          <p class="text-sm text-muted-foreground">Зажим и стеснение, пропадает естественность.</p>
+        </div>
+        <div class="rounded-lg border border-border/50 bg-card p-6 shadow-sm transition hover:shadow-lg">
+          <h3 class="mb-3 text-xl font-bold">Текстом и произношением</h3>
+          <p class="text-sm text-muted-foreground">Сложно структурировать мысли в кадре.</p>
+        </div>
+        <div class="rounded-lg border border-border/50 bg-card p-6 shadow-sm transition hover:shadow-lg">
+          <h3 class="mb-3 text-xl font-bold">Неубедительностью</h3>
+          <p class="text-sm text-muted-foreground">Мало выразительности и диапазона.</p>
+        </div>
+        <div class="rounded-lg border border-border/50 bg-card p-6 shadow-sm transition hover:shadow-lg">
+          <h3 class="mb-3 text-xl font-bold">Недостатком эмоций</h3>
+          <p class="text-sm text-muted-foreground">Сложно передать чувства на камеру.</p>
+        </div>
+        <div class="rounded-lg border border-border/50 bg-card p-6 shadow-sm transition hover:shadow-lg">
+          <h3 class="mb-3 text-xl font-bold">Боязнью показать себя</h3>
+          <p class="text-sm text-muted-foreground">Раскрытие темперамента и личности.</p>
+        </div>
+        <div class="rounded-lg border border-border/50 bg-card p-6 shadow-sm transition hover:shadow-lg">
+          <h3 class="mb-3 text-xl font-bold">Отсутствием харизмы</h3>
+          <p class="text-sm text-muted-foreground">Как выделиться среди других актёров.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-background py-20">
+    <div class="container mx-auto grid max-w-6xl items-center gap-8 px-4 md:grid-cols-2">
+      <div class="relative aspect-video overflow-hidden rounded-xl shadow-2xl">
+        <iframe class="absolute inset-0 h-full w-full border-0" src="https://player.vimeo.com/video/997321722?badge=0" title="Актёрские визитки" allow="fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+      <div>
+        <h2 class="mb-4 text-3xl font-bold md:text-4xl">Обучение и помощь с визитками</h2>
+        <p class="mb-6 text-lg text-muted-foreground">Индивидуальная работа: органика, эмоции, естественность в кадре.</p>
+        {% include "includes/lead_form.html" with lead_source="acting_cards_video" lead_course="acting-cards" title="" description="" button_text="Записаться на съёмку" next_url=request.path %}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-card py-20">
+    <div class="container mx-auto px-4">
+      <h2 class="mb-12 text-center text-3xl font-bold md:text-5xl">Форматы актёрских визиток</h2>
+      <div class="mx-auto grid max-w-7xl gap-6 md:grid-cols-3">
+        <div class="flex flex-col rounded-lg border border-border/50 bg-card p-8 shadow-sm">
+          <h3 class="mb-3 text-center text-xl font-bold">Без режиссёра</h3>
+          <p class="mb-6 text-center text-3xl font-bold text-primary">5 000 руб.</p>
+          <ul class="mb-6 flex-1 space-y-3 text-sm text-muted-foreground">
+            <li>• Запись делает оператор</li>
+            <li>• Представление и рассказ о себе</li>
+            <li>• Съёмка в 4K</li>
+            <li>• Титры, звук, цветокоррекция</li>
+          </ul>
+          <p class="mb-4 rounded-lg bg-background p-4 text-sm text-muted-foreground">Через 1–2 дня — готовая стандартная визитка.</p>
+          {% include "includes/lead_form.html" with lead_source="acting_cards_format_0" lead_course="acting-cards" title="Формат без режиссёра" description="" button_text="Выбрать формат" next_url=request.path %}
+        </div>
+        <div class="flex flex-col scale-105 rounded-lg border border-primary/60 bg-card p-8 shadow-2xl">
+          <h3 class="mb-3 text-center text-xl font-bold">Визитка-история с режиссёром</h3>
+          <p class="mb-6 text-center text-3xl font-bold text-primary">7 000 руб.</p>
+          <ul class="mb-6 flex-1 space-y-3 text-sm text-muted-foreground">
+            <li>• История из жизни в кадре</li>
+            <li>• Режиссёр раскрывает органику и диапазон</li>
+            <li>• Помощь с сюжетом и опорными точками</li>
+            <li>• 4K, монтаж, титры, звук</li>
+          </ul>
+          <p class="mb-4 rounded-lg bg-background p-4 text-sm text-muted-foreground">Через 1–2 дня — сильная визитка для кастингов.</p>
+          {% include "includes/lead_form.html" with lead_source="acting_cards_format_1" lead_course="acting-cards" title="Визитка с режиссёром" description="" button_text="Выбрать формат" next_url=request.path %}
+        </div>
+        <div class="flex flex-col rounded-lg border border-border/50 bg-card p-8 shadow-sm">
+          <h3 class="mb-3 text-center text-xl font-bold">2 актёрские визитки</h3>
+          <p class="mb-6 text-center text-3xl font-bold text-primary">10 000 руб.</p>
+          <ul class="mb-6 flex-1 space-y-3 text-sm text-muted-foreground">
+            <li>• Две разные по тону визитки</li>
+            <li>• Режиссёр на обеих</li>
+            <li>• Выбор визитки под кастинг</li>
+            <li>• 4K, обработка</li>
+          </ul>
+          <p class="mb-4 rounded-lg bg-background p-4 text-sm text-muted-foreground">Две готовые визитки через 1–2 дня.</p>
+          {% include "includes/lead_form.html" with lead_source="acting_cards_format_2" lead_course="acting-cards" title="Две визитки" description="" button_text="Выбрать формат" next_url=request.path %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden bg-gradient-to-br from-primary/5 via-background to-primary/5 px-4 py-12 md:py-20">
+    <div class="container relative z-10 mx-auto">
+      <div class="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2 md:gap-16">
+        <div class="relative h-[350px] overflow-hidden rounded-2xl shadow-2xl md:h-[550px]">
+          <img src="https://st.business-key.com/i/files/45470/2024/02/1707986927.jpg" alt="Казбек Меретуков" class="h-full w-full object-cover" loading="lazy">
+        </div>
+        <div class="space-y-6">
+          <h2 class="text-3xl font-bold md:text-5xl">Казбек Меретуков</h2>
+          <div>
+            <h3 class="mb-2 text-lg font-semibold text-primary md:text-xl">Режиссёр-постановщик телесериалов</h3>
+            <p class="text-base leading-relaxed text-foreground/90">Сериальные проекты на каналах России и зарубежья: «След», «Дело врачей», «Маруся», «Обручальное кольцо» и др.</p>
+          </div>
+          <div>
+            <h3 class="mb-2 text-lg font-semibold text-primary md:text-xl">Образование</h3>
+            <p class="text-base leading-relaxed text-foreground/90">ГИТИС, ВГИК, курсы АМЕДИА.</p>
+          </div>
+          <div>
+            <h3 class="mb-2 text-lg font-semibold text-primary md:text-xl">ТЕФИ-2012</h3>
+            <p class="text-base leading-relaxed text-foreground/90">«Обручальное кольцо» — телевизионный художественный сериал.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-4 py-12 md:py-16">
+    <div class="container mx-auto max-w-3xl">
+      <h2 class="mb-6 text-center text-2xl font-bold">Что даст формат</h2>
+      <ul class="space-y-3 text-muted-foreground">
+        {% for s in acting_cards_skills %}
+        <li class="flex gap-2"><span class="text-primary">✓</span> {{ s }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  {% include "includes/course_page_tail.html" %}
+
+  <section class="relative overflow-hidden px-4 py-12 md:py-20">
+    <div class="absolute inset-0 bg-gradient-to-br from-primary/10 via-primary/5 to-background"></div>
+    <div class="container relative z-10 mx-auto max-w-5xl">
+      <div class="grid items-center gap-6 md:grid-cols-2 md:gap-8">
+        <div>
+          <h2 class="mb-4 text-2xl font-bold md:text-4xl">Запишитесь на <span class="text-primary">съёмку</span></h2>
+          <p class="text-muted-foreground">Оставьте заявку — подберём время и формат.</p>
+        </div>
+        <div class="rounded-xl border border-border/50 bg-card/90 p-6">
+          {% include "includes/lead_form.html" with lead_source="acting_cards_bottom" lead_course="acting-cards" title="" description="" button_text="Отправить" next_url=request.path %}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block extra_body %}
+{% include "includes/course_gallery_script.html" %}
+{% endblock %}

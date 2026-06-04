@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru" class="antialiased">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ page_title }}{% endblock %}</title>
+  <meta name="description" content="{{ page_description }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="BtRs8O8Q13Po4g2b28dZWMlMHxbLAvBgZnbcGzdQsHg">
+  <meta name="yandex-verification" content="7ed7aae3cee9983e">
+  <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --background: 32 18% 8%;
+      --foreground: 48 12% 95%;
+      --card: 32 18% 12%;
+      --card-foreground: 48 12% 95%;
+      --popover: 32 18% 12%;
+      --popover-foreground: 48 12% 95%;
+      --primary: 45 93% 52%;
+      --primary-foreground: 24 10% 10%;
+      --secondary: 43 80% 35%;
+      --secondary-foreground: 48 12% 95%;
+      --muted: 32 10% 20%;
+      --muted-foreground: 48 8% 65%;
+      --accent: 45 93% 52%;
+      --accent-foreground: 24 10% 10%;
+      --destructive: 0 84.2% 60.2%;
+      --destructive-foreground: 48 12% 95%;
+      --border: 32 10% 25%;
+      --input: 32 10% 25%;
+      --ring: 45 93% 52%;
+      --radius: 0.75rem;
+      --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
+      --font-montserrat: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+    }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-montserrat), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .blog-body { max-width: 48rem; margin-left: auto; margin-right: auto; }
+    .blog-body p { margin-bottom: 1rem; line-height: 1.75; color: hsl(var(--muted-foreground)); }
+    .blog-body h1, .blog-body h2, .blog-body h3 { color: hsl(var(--foreground)); font-weight: 700; margin-top: 1.75rem; margin-bottom: 0.5rem; }
+    .blog-body h1 { font-size: 1.875rem; }
+    .blog-body h2 { font-size: 1.5rem; }
+    .blog-body h3 { font-size: 1.25rem; }
+    .blog-body a { color: hsl(var(--primary)); text-decoration: underline; text-underline-offset: 2px; }
+    .blog-body img { max-width: 100%; height: auto; border-radius: 0.5rem; }
+    .blog-body ul, .blog-body ol { margin: 0 0 1rem 1.25rem; color: hsl(var(--muted-foreground)); }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+  </style>
+  {% include "includes/tailwind_cdn.html" %}
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="min-h-screen bg-background text-foreground">
+  {% include "includes/header.html" %}
+  <main>
+    {% if request.GET.lead == "ok" %}
+      <div class="container mx-auto px-4 pt-20 sm:pt-24">
+        <div class="rounded-lg border border-primary/40 bg-primary/10 px-4 py-3 text-center text-sm text-foreground">
+          Заявка отправлена. Мы свяжемся с вами.
+        </div>
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  {% include "includes/footer.html" %}
+  {% block extra_body %}{% endblock %}
+</body>
+</html>

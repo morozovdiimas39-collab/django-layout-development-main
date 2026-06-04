@@ -1,0 +1,56 @@
+{% if gallery_has %}
+<script>
+(function () {
+  var L = "{{ page_lid|escapejs }}";
+  var dataEl = document.getElementById(L + '-gallery-data');
+  var grid = document.getElementById(L + '-gallery-grid');
+  var dlg = document.getElementById(L + '-gallery-lightbox');
+  if (!dataEl || !grid || !dlg) return;
+  var items = [];
+  try { items = JSON.parse(dataEl.textContent || '[]'); } catch (e) { return; }
+  if (!items.length) return;
+  var idx = 0;
+  var imgEl = document.getElementById(L + '-gallery-lightbox-img');
+  var capWrap = document.getElementById(L + '-gallery-lightbox-caption-wrap');
+  var capEl = document.getElementById(L + '-gallery-lightbox-caption');
+  var ctr = document.getElementById(L + '-gallery-counter');
+  function altText(c) {
+    return c || 'Фото с занятий школы Казбека Меретукова';
+  }
+  items.forEach(function (it, i) {
+    var cell = document.createElement('button');
+    cell.type = 'button';
+    cell.className = 'aspect-square cursor-pointer overflow-hidden rounded-lg group text-left border-0 bg-transparent p-0';
+    var im = document.createElement('img');
+    im.src = it.url;
+    im.alt = altText(it.caption);
+    im.className = 'h-full w-full object-cover transition-transform duration-300 group-hover:scale-110';
+    im.loading = 'lazy';
+    cell.appendChild(im);
+    cell.addEventListener('click', function () { idx = i; openLb(); });
+    grid.appendChild(cell);
+  });
+  function openLb() {
+    var it = items[idx];
+    imgEl.src = it.url;
+    imgEl.alt = altText(it.caption);
+    if (it.caption) { capEl.textContent = it.caption; capWrap.classList.remove('hidden'); }
+    else { capWrap.classList.add('hidden'); }
+    ctr.textContent = (idx + 1) + ' / ' + items.length;
+    dlg.showModal();
+  }
+  function step(d) {
+    idx = (idx + d + items.length) % items.length;
+    var it = items[idx];
+    imgEl.src = it.url;
+    imgEl.alt = altText(it.caption);
+    if (it.caption) { capEl.textContent = it.caption; capWrap.classList.remove('hidden'); }
+    else { capWrap.classList.add('hidden'); }
+    ctr.textContent = (idx + 1) + ' / ' + items.length;
+  }
+  document.getElementById(L + '-gallery-prev').addEventListener('click', function () { step(-1); });
+  document.getElementById(L + '-gallery-next').addEventListener('click', function () { step(1); });
+  document.getElementById(L + '-gallery-close').addEventListener('click', function () { dlg.close(); });
+})();
+</script>
+{% endif %}

@@ -1,0 +1,129 @@
+<header class="fixed top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur-md">
+  <div class="container mx-auto flex h-14 items-center justify-between px-3 sm:h-16 sm:px-4">
+    <a href="{% url 'home' %}" class="flex items-center transition hover:opacity-80">
+      <img src="https://i.1.creatium.io/disk2/c6/65/76/a52e2f86d1891f143cdb23e60a4460b61f/184x67/w_logo_text.svg" alt="Логотип школы актёрского мастерства Казбека Меретукова" width="184" height="67" class="h-8 w-auto sm:h-10 md:h-12" loading="eager" fetchpriority="high" decoding="async">
+    </a>
+
+    <nav class="hidden items-center gap-4 md:flex lg:gap-6" aria-label="Основное меню">
+      <a href="{% url 'home' %}" class="text-sm transition hover:text-primary lg:text-base {% if request.path == '/' %}font-semibold text-primary{% endif %}">Главная</a>
+
+      <div class="group/menu relative">
+        <button type="button" class="inline-flex h-10 items-center gap-1 rounded-md bg-transparent px-3 py-2 text-sm font-medium text-foreground outline-none hover:bg-transparent focus-visible:ring-1 focus-visible:ring-ring lg:text-base" aria-expanded="false" aria-haspopup="true">
+          Курсы
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="opacity-70" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="pointer-events-none invisible absolute left-0 top-full z-[100] pt-1 opacity-0 transition-opacity duration-150 group-hover/menu:pointer-events-auto group-hover/menu:visible group-hover/menu:opacity-100">
+          <div class="w-[340px] rounded-md border border-border bg-popover p-2 text-popover-foreground shadow-md">
+            <div class="group/sub relative">
+              <a href="{% url 'acting' %}" class="flex min-h-[4.5rem] w-full flex-col justify-center gap-1 rounded-md border border-border/40 bg-card/30 px-3 py-3 text-left no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground {% if request.path|slice:':8' == '/acting/' or request.path == '/acting' %}bg-accent text-accent-foreground{% endif %}">
+                <span class="text-sm font-semibold leading-snug">Актёрское мастерство</span>
+                <span class="line-clamp-2 text-xs leading-snug opacity-80 [text-wrap:pretty]">Обучение актёрскому мастерству, работа на камеру</span>
+              </a>
+              <div class="pointer-events-none invisible absolute left-full top-0 z-[200] ml-1 w-[min(18rem,calc(100vw-1.5rem))] pl-1 opacity-0 transition-opacity group-hover/sub:pointer-events-auto group-hover/sub:visible group-hover/sub:opacity-100">
+                <div class="rounded-md border border-border bg-popover p-2 shadow-xl">
+                  <a href="{% url 'acting_probnoe' %}" class="block rounded-sm px-3 py-2.5 text-left text-popover-foreground no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent {% if request.path == '/acting/probnoe/' %}bg-primary/15 text-foreground{% endif %}">
+                    <span class="text-sm font-semibold">Пробное занятие</span>
+                    <span class="mt-1 block line-clamp-2 text-xs leading-snug opacity-80">Тот же зал и преподаватель — без оплаты за первый визит</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <a href="{% url 'oratory' %}" class="mt-2 grid w-full grid-cols-1 gap-1 rounded-md border border-border/40 bg-card/30 p-3 text-left text-popover-foreground no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground {% if request.path == '/oratory/' %}bg-accent text-accent-foreground font-semibold{% endif %}">
+              <span class="text-sm font-semibold leading-snug">Ораторское искусство</span>
+              <span class="line-clamp-2 text-xs leading-snug opacity-80">Развитие навыков публичных выступлений</span>
+            </a>
+            <a href="{% url 'acting_cards' %}" class="mt-2 grid w-full grid-cols-1 gap-1 rounded-md border border-border/40 bg-card/30 p-3 text-left text-popover-foreground no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground {% if request.path == '/acting-cards/' %}bg-accent text-accent-foreground font-semibold{% endif %}">
+              <span class="text-sm font-semibold leading-snug">Актёрские визитки</span>
+              <span class="line-clamp-2 text-xs leading-snug opacity-80">Профессиональная съемка визиток с режиссером</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a href="{% url 'teacher' %}" class="text-sm transition hover:text-primary lg:text-base {% if request.path == '/teacher/' %}font-semibold text-primary{% endif %}">О преподавателях</a>
+      <a href="{% url 'contacts' %}" class="text-sm transition hover:text-primary lg:text-base {% if request.path == '/contacts/' %}font-semibold text-primary{% endif %}">Контакты</a>
+      <a href="{% url 'blog' %}" class="text-sm transition hover:text-primary lg:text-base {% if request.path == '/blog/' or request.path|slice:':6' == '/blog/' %}font-semibold text-primary{% endif %}">Блог</a>
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      {% with ph=content.phone|default:"+7 (999) 123-45-67" %}
+      <a href="tel:{{ ph|cut:' '|cut:'-'|cut:'('|cut:')' }}" class="hidden items-center gap-2 text-sm font-medium transition hover:text-primary lg:flex">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="text-xs lg:text-sm">{{ ph }}</span>
+      </a>
+      {% endwith %}
+      <button type="button" onclick="document.getElementById('dlg-phone-header').showModal()" class="hidden h-10 items-center justify-center whitespace-nowrap rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring sm:inline-flex">Записаться</button>
+
+      <button type="button" onclick="document.getElementById('nav-mobile').showModal()" class="inline-flex h-10 w-10 items-center justify-center rounded-md hover:bg-accent hover:text-accent-foreground md:hidden" aria-label="Открыть меню">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog id="dlg-phone-header" class="fixed left-1/2 top-1/2 z-[200] w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg border bg-background p-6 text-foreground shadow-lg">
+  <button type="button" class="absolute right-4 top-4 rounded-sm opacity-70 transition hover:opacity-100" onclick="this.closest('dialog').close()" aria-label="Закрыть">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+  </button>
+  <div class="mb-4 pr-8">
+    <h2 class="text-lg font-semibold leading-tight sm:text-xl">Записаться на курс</h2>
+    <p class="mt-1 text-xs text-muted-foreground sm:text-sm">Оставьте свой номер телефона, и мы свяжемся с вами в ближайшее время</p>
+  </div>
+  <form method="post" action="{% url 'lead_submit' %}" class="space-y-3 sm:space-y-4">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.path }}">
+    <input type="hidden" name="source" value="header">
+    <div class="space-y-2">
+      <label for="phone_header" class="text-sm">Номер телефона</label>
+      <input id="phone_header" name="phone" type="tel" required placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring sm:text-base">
+    </div>
+    <button type="submit" class="inline-flex h-9 w-full items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">Отправить заявку</button>
+  </form>
+</dialog>
+
+<dialog id="nav-mobile" class="ml-auto mr-0 mt-0 h-full max-h-none w-[300px] max-w-[100vw] border-l border-border bg-background p-0 shadow-xl">
+  <div class="flex h-full flex-col overflow-y-auto p-6 pt-8">
+    <button type="button" class="absolute right-4 top-4 rounded-sm opacity-70 hover:opacity-100" onclick="document.getElementById('nav-mobile').close()" aria-label="Закрыть">✕</button>
+    <nav class="mt-6 flex flex-col gap-4" aria-label="Мобильное меню">
+      <a href="{% url 'home' %}" onclick="document.getElementById('nav-mobile').close()" class="rounded-lg p-3 text-lg transition hover:bg-muted hover:text-primary {% if request.path == '/' %}bg-muted font-semibold text-primary{% endif %}">Главная</a>
+      <details class="group">
+        <summary class="flex cursor-pointer list-none items-center justify-between rounded-lg p-3 text-lg transition hover:bg-muted hover:text-primary marker:content-none [&::-webkit-details-marker]:hidden">
+          <span>Курсы</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="transition group-open:rotate-180"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="ml-4 mt-2 flex flex-col gap-2 border-l-2 border-primary/35 pl-3">
+          <span class="px-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Актёрское мастерство</span>
+          <a href="{% url 'acting' %}" onclick="document.getElementById('nav-mobile').close()" class="block rounded-md px-3 py-2.5 text-sm transition hover:bg-muted {% if request.path == '/acting/' %}bg-muted font-semibold text-primary{% endif %}">Программа курса</a>
+          <a href="{% url 'acting_probnoe' %}" onclick="document.getElementById('nav-mobile').close()" class="block rounded-md px-3 py-2.5 text-sm transition hover:bg-muted {% if request.path == '/acting/probnoe/' %}bg-muted font-semibold text-primary{% endif %}">
+            <span class="block font-medium">Пробное занятие</span>
+            <span class="mt-1 block text-xs leading-snug text-muted-foreground">Тот же зал и преподаватель — без оплаты за первый визит</span>
+          </a>
+          <a href="{% url 'oratory' %}" onclick="document.getElementById('nav-mobile').close()" class="rounded-lg p-3 text-base transition hover:bg-muted hover:text-primary {% if request.path == '/oratory/' %}bg-muted font-semibold text-primary{% endif %}">Ораторское искусство</a>
+          <a href="{% url 'acting_cards' %}" onclick="document.getElementById('nav-mobile').close()" class="rounded-lg p-3 text-base transition hover:bg-muted hover:text-primary {% if request.path == '/acting-cards/' %}bg-muted font-semibold text-primary{% endif %}">Актёрские визитки</a>
+        </div>
+      </details>
+      <a href="{% url 'teacher' %}" onclick="document.getElementById('nav-mobile').close()" class="rounded-lg p-3 text-lg transition hover:bg-muted hover:text-primary {% if request.path == '/teacher/' %}bg-muted font-semibold text-primary{% endif %}">О преподавателях</a>
+      <a href="{% url 'contacts' %}" onclick="document.getElementById('nav-mobile').close()" class="rounded-lg p-3 text-lg transition hover:bg-muted hover:text-primary {% if request.path == '/contacts/' %}bg-muted font-semibold text-primary{% endif %}">Контакты</a>
+      <a href="{% url 'blog' %}" onclick="document.getElementById('nav-mobile').close()" class="rounded-lg p-3 text-lg transition hover:bg-muted hover:text-primary {% if request.path == '/blog/' or request.path|slice:':6' == '/blog/' %}bg-muted font-semibold text-primary{% endif %}">Блог</a>
+      <div class="mt-4 border-t border-border pt-4">
+        <button type="button" onclick="document.getElementById('nav-mobile').close(); document.getElementById('dlg-phone-mobile-menu').showModal();" class="inline-flex h-11 w-full items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90">Записаться на курс</button>
+      </div>
+    </nav>
+  </div>
+</dialog>
+
+<dialog id="dlg-phone-mobile-menu" class="fixed left-1/2 top-1/2 z-[210] w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg border bg-background p-6 shadow-lg">
+  <button type="button" class="absolute right-4 top-4 opacity-70 hover:opacity-100" onclick="this.closest('dialog').close()" aria-label="Закрыть">✕</button>
+  <div class="mb-4 pr-8">
+    <h2 class="text-lg font-semibold sm:text-xl">Записаться на курс</h2>
+    <p class="mt-1 text-xs text-muted-foreground sm:text-sm">Оставьте свой номер телефона, и мы свяжемся с вами в ближайшее время</p>
+  </div>
+  <form method="post" action="{% url 'lead_submit' %}" class="space-y-4">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.path }}">
+    <input type="hidden" name="source" value="mobile_menu">
+    <label class="text-sm" for="phone_mobile_menu">Номер телефона</label>
+    <input id="phone_mobile_menu" name="phone" type="tel" required class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm" placeholder="+7 (___) ___-__-__" autocomplete="tel">
+    <button type="submit" class="w-full rounded-md bg-primary py-2 text-sm font-medium text-primary-foreground">Отправить заявку</button>
+  </form>
+</dialog>

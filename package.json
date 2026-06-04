@@ -8,7 +8,8 @@
     "build": "NODE_OPTIONS='--max-old-space-size=1536' next build && node scripts/generate-sitemap.js",
     "start": "next start -H 127.0.0.1 -p 3497",
     "lint": "eslint .",
-    "preview": "next start"
+    "preview": "next start",
+    "build:django-css": "tailwindcss -c tailwind.config.ts -i ./app/globals.css -o ./django_site/static/css/tailwind.css"
   },
   "dependencies": {
     "next": "^14.2.0",
