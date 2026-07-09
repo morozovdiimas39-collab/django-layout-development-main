@@ -1,17 +1,16 @@
 # Деплой на VPS и порт nginx
 
-**Зафиксировано для `kazbek-meretukov.ru`:** в nginx стоит `proxy_pass http://127.0.0.1:3497;` → в репозитории **`npm run start`** = `next start -H 127.0.0.1 -p 3497`. Менять порт в `package.json` / скриптах деплоя **нельзя**, пока в nginx не изменён тот же `proxy_pass`.
+**Зафиксировано для `kazbek-meretukov.ru`:** в nginx стоит `proxy_pass http://127.0.0.1:3497;` → Django/gunicorn должен слушать `127.0.0.1:3497`. Менять порт нельзя, пока в nginx не изменён тот же `proxy_pass`.
 
 ## Почему был 502
 
-Nginx для `kazbek-meretukov.ru` (часто генерируется панелью деплоя) проксирует на **фиксированный порт**, например `127.0.0.1:3497`. Если Next запущен на другом порту (например 3045), nginx получает **502 Bad Gateway**.
+Nginx для `kazbek-meretukov.ru` (часто генерируется панелью деплоя) проксирует на **фиксированный порт**, например `127.0.0.1:3497`. Если Django/gunicorn запущен на другом порту, nginx получает **502 Bad Gateway**.
 
 Это **не настраивается из React/Next-кода** — только совпадением порта приложения и `proxy_pass` в nginx.
 
 ## Что сделано в репозитории
 
-- Скрипт **`npm run start`** запускает прод-сервер на **`127.0.0.1:3497`**, чтобы совпасть с типичным шаблоном nginx панели.
-- Файл **`ecosystem.config.cjs`** — пример для PM2 с тем же портом.
+- Файл **`ecosystem.config.cjs`** запускает Django через gunicorn на **`127.0.0.1:3497`**, чтобы совпасть с типичным шаблоном nginx панели.
 
 ## Что сделать на сервере один раз
 
@@ -24,11 +23,15 @@ Nginx для `kazbek-meretukov.ru` (часто генерируется пане
 2. После **каждого** `git pull` / деплоя (обязательно, иначе останется старый `next-server` на другом порту → **502**):
 
    ```bash
-   cd /var/www/kazbek-meretukov_ru
-   bash scripts/vps-deploy-restart.sh
+   cd /var/www/kazbek-meretukov_ru/django_site
+   .venv/bin/python manage.py collectstatic --noinput
+   cd ..
+   pm2 delete kazbek-meretukov
+   pm2 start ecosystem.config.cjs
+   pm2 save
    ```
 
-   Либо вручную то же самое: `npm ci` → `npm run build` → `pm2 delete kazbek-meretukov` → `pm2 start ecosystem.config.cjs` → `pm2 save`.
+   Перед первым запуском: `cd django_site && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`.
 
    Скрипт в конце проверяет, что **3497** реально слушается.
 
