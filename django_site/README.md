@@ -38,10 +38,17 @@ python manage.py runserver
 
 http://127.0.0.1:8000/
 
+Для серверного запуска под nginx используется порт `3497`:
+
+```bash
+./start.sh
+```
+
 ## Переменные
 
 - `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`, `DJANGO_ALLOWED_HOSTS`
 - `SITE_CANONICAL_ORIGIN` — для canonical (при смене домена)
+- `DATABASE_URL` — строка Postgres из деплоера; хост должен совпадать с актуальной DB-VM
 - `YANDEX_CONTENT_URL`, `YANDEX_GALLERY_URL`, `YANDEX_LEADS_URL` — как в `src/lib/api.ts`
 
 ## Деплой вместо Next

@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
+set -euo pipefail
+
 cd "$(dirname "$0")"
 cd django_site
-PYTHON_BIN="python3"
-if [ -x ".venv/bin/python" ]; then
-  PYTHON_BIN=".venv/bin/python"
+
+GUNICORN_BIN="gunicorn"
+if [ -x ".venv/bin/gunicorn" ]; then
+  GUNICORN_BIN=".venv/bin/gunicorn"
 fi
-"$PYTHON_BIN" manage.py runserver 127.0.0.1:8000
+
+exec "$GUNICORN_BIN" meretukov.wsgi:application --bind 127.0.0.1:3497
