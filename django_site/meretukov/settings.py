@@ -11,9 +11,10 @@ SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-change-in-production"
 
 DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
 
+_default_allowed_hosts = "kazbek-meretukov.ru,www.kazbek-meretukov.ru,127.0.0.1,localhost"
 ALLOWED_HOSTS = [
     h.strip()
-    for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
+    for h in os.environ.get("DJANGO_ALLOWED_HOSTS", _default_allowed_hosts).split(",")
     if h.strip()
 ]
 
