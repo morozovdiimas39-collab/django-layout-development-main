@@ -28,6 +28,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "pages.middleware.CanonicalHostMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -104,6 +105,8 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 SITE_CANONICAL_ORIGIN = os.environ.get("SITE_CANONICAL_ORIGIN", "https://kazbek-meretukov.ru").rstrip("/")
+APPEND_SLASH = False
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 # Серверные URL облака (как в src/lib/api.ts); переопределите в .env при смене функций.
 YANDEX_CONTENT_URL = os.environ.get(

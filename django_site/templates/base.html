@@ -7,7 +7,7 @@
   <title>{% block title %}{{ page_title }}{% endblock %}</title>
   <meta name="description" content="{{ page_description }}">
   <link rel="canonical" href="{{ canonical_url }}">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="{{ robots_meta|default:'index, follow' }}">
   <meta name="google-site-verification" content="BtRs8O8Q13Po4g2b28dZWMlMHxbLAvBgZnbcGzdQsHg">
   <meta name="yandex-verification" content="7ed7aae3cee9983e">
   <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">

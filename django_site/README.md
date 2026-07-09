@@ -4,19 +4,18 @@
 
 | Готово | В работе / дальше |
 |--------|-------------------|
-| Каркас `django_site/`, маршруты как на сайте | Полный перенос `/acting`, `/oratory`, … (сейчас заглушка «переносится») |
-| **Главная** — разметка и классы как в `app/page.tsx` (Tailwind + те же токены), блоки и формы | Админка (была SPA на `/admin`) → отдельный этап |
-| **Блог** — список и статья с HTML из API | WhatsApp, аналитика, модули курсов |
-| **Форма заявки** — POST на сервер → Yandex leads API | Удаление `app/`, `src/`, `package.json` — **только после** переноса всех страниц |
-| Серверные запросы к тем же URL облака (`integrations/yandex.py`) | Смена домена + 301 со старого |
+| Каркас `django_site/`, маршруты как на текущем сайте без trailing slash | Админка CRM/контента (была SPA на `/admin`) → отдельный этап |
+| Главная, курсы, пробное, блог, статьи, преподаватель, команда, отзывы, контакты, шоурил, подписка, риелторы | Тонкая визуальная доводка отдельных блоков после просмотра на проде |
+| `robots.txt` и `sitemap.xml` теперь отдаются Django и строятся из актуальных URL | Удаление `app/` и `src/` — только после успешного прод-деплоя Django |
+| Форма заявки — POST на сервер → Yandex leads API | |
+| Серверные запросы к тем же URL облака (`integrations/yandex.py`) | |
 
 **Next/React в корне не удалялись** — по вашему плану: сначала перенос, потом вычищение TSX.
 
 ## Стили (Tailwind)
 
 - В шаблонах используются **те же utility-классы**, что в Next. Токены `hsl(var(--…))` заданы в `base.html` (как в `app/globals.css`).
-- По умолчанию подключён **Tailwind CDN** с конфигом из `templates/includes/tailwind_cdn.html` (удобно без `npm install`).
-- Для продакшена без внешнего CDN: из **корня репозитория** выполните `npm install` и `npm run build:django-css` — появится `django_site/static/css/tailwind.css`; затем в `base.html` замените блок `tailwind_cdn.html` на `<link rel="stylesheet" href="{% static 'css/tailwind.css' %}">` (и подключите `@tailwindcss/typography` для `prose`, если понадобится).
+- По умолчанию подключён **Tailwind CDN** с конфигом из `templates/includes/tailwind_cdn.html`; для запуска Django npm не нужен.
 
 Шаблоны добавлены в `content` в `tailwind.config.ts`, чтобы сборка подхватывала классы из `django_site/templates/**/*.html`.
 
@@ -49,9 +48,17 @@ http://127.0.0.1:8000/
 
 1. Gunicorn/uwsgi на `meretukov.wsgi`
 2. Nginx → Django; `collectstatic` (подхватит `../public/` — favicon, robots)
-3. На старом домене — **301** на новый URL постранично
-4. В Вебмастере / Search Console — новый домен + sitemap
+3. Nginx должен передавать `X-Forwarded-Proto https`, чтобы Django корректно держал canonical HTTPS.
+4. В Вебмастере / Search Console — переобход ключевых URL и `https://kazbek-meretukov.ru/sitemap.xml`.
 
 ## Следующий шаг по коду
 
-Переносить по одной странице из `app/*/page.tsx` в `django_site/templates/pages/` + данные в `pages/views.py` (как на главной).
+После деплоя проверить живые ответы:
+
+```bash
+curl -I http://kazbek-meretukov.ru
+curl -I https://kazbek-meretukov.ru/acting/
+curl https://kazbek-meretukov.ru/sitemap.xml
+```
+
+Ожидание: `http -> https` 301, slash-варианты 301 на URL без slash, sitemap содержит все основные страницы.

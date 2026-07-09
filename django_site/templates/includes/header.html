@@ -15,24 +15,24 @@
         <div class="pointer-events-none invisible absolute left-0 top-full z-[100] pt-1 opacity-0 transition-opacity duration-150 group-hover/menu:pointer-events-auto group-hover/menu:visible group-hover/menu:opacity-100">
           <div class="w-[340px] rounded-md border border-border bg-popover p-2 text-popover-foreground shadow-md">
             <div class="group/sub relative">
-              <a href="{% url 'acting' %}" class="flex min-h-[4.5rem] w-full flex-col justify-center gap-1 rounded-md border border-border/40 bg-card/30 px-3 py-3 text-left no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground {% if request.path|slice:':8' == '/acting/' or request.path == '/acting' %}bg-accent text-accent-foreground{% endif %}">
+              <a href="{% url 'acting' %}" class="flex min-h-[4.5rem] w-full flex-col justify-center gap-1 rounded-md border border-border/40 bg-card/30 px-3 py-3 text-left no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground {% if request.path|slice:':7' == '/acting' %}bg-accent text-accent-foreground{% endif %}">
                 <span class="text-sm font-semibold leading-snug">Актёрское мастерство</span>
                 <span class="line-clamp-2 text-xs leading-snug opacity-80 [text-wrap:pretty]">Обучение актёрскому мастерству, работа на камеру</span>
               </a>
               <div class="pointer-events-none invisible absolute left-full top-0 z-[200] ml-1 w-[min(18rem,calc(100vw-1.5rem))] pl-1 opacity-0 transition-opacity group-hover/sub:pointer-events-auto group-hover/sub:visible group-hover/sub:opacity-100">
                 <div class="rounded-md border border-border bg-popover p-2 shadow-xl">
-                  <a href="{% url 'acting_probnoe' %}" class="block rounded-sm px-3 py-2.5 text-left text-popover-foreground no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent {% if request.path == '/acting/probnoe/' %}bg-primary/15 text-foreground{% endif %}">
+                  <a href="{% url 'acting_probnoe' %}" class="block rounded-sm px-3 py-2.5 text-left text-popover-foreground no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent {% if request.path == '/acting/probnoe' %}bg-primary/15 text-foreground{% endif %}">
                     <span class="text-sm font-semibold">Пробное занятие</span>
                     <span class="mt-1 block line-clamp-2 text-xs leading-snug opacity-80">Тот же зал и преподаватель — без оплаты за первый визит</span>
                   </a>
                 </div>
               </div>
             </div>
-            <a href="{% url 'oratory' %}" class="mt-2 grid w-full grid-cols-1 gap-1 rounded-md border border-border/40 bg-card/30 p-3 text-left text-popover-foreground no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground {% if request.path == '/oratory/' %}bg-accent text-accent-foreground font-semibold{% endif %}">
+            <a href="{% url 'oratory' %}" class="mt-2 grid w-full grid-cols-1 gap-1 rounded-md border border-border/40 bg-card/30 p-3 text-left text-popover-foreground no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground {% if request.path == '/oratory' %}bg-accent text-accent-foreground font-semibold{% endif %}">
               <span class="text-sm font-semibold leading-snug">Ораторское искусство</span>
               <span class="line-clamp-2 text-xs leading-snug opacity-80">Развитие навыков публичных выступлений</span>
             </a>
-            <a href="{% url 'acting_cards' %}" class="mt-2 grid w-full grid-cols-1 gap-1 rounded-md border border-border/40 bg-card/30 p-3 text-left text-popover-foreground no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground {% if request.path == '/acting-cards/' %}bg-accent text-accent-foreground font-semibold{% endif %}">
+            <a href="{% url 'acting_cards' %}" class="mt-2 grid w-full grid-cols-1 gap-1 rounded-md border border-border/40 bg-card/30 p-3 text-left text-popover-foreground no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground {% if request.path == '/acting-cards' %}bg-accent text-accent-foreground font-semibold{% endif %}">
               <span class="text-sm font-semibold leading-snug">Актёрские визитки</span>
               <span class="line-clamp-2 text-xs leading-snug opacity-80">Профессиональная съемка визиток с режиссером</span>
             </a>
@@ -40,9 +40,9 @@
         </div>
       </div>
 
-      <a href="{% url 'teacher' %}" class="text-sm transition hover:text-primary lg:text-base {% if request.path == '/teacher/' %}font-semibold text-primary{% endif %}">О преподавателях</a>
-      <a href="{% url 'contacts' %}" class="text-sm transition hover:text-primary lg:text-base {% if request.path == '/contacts/' %}font-semibold text-primary{% endif %}">Контакты</a>
-      <a href="{% url 'blog' %}" class="text-sm transition hover:text-primary lg:text-base {% if request.path == '/blog/' or request.path|slice:':6' == '/blog/' %}font-semibold text-primary{% endif %}">Блог</a>
+      <a href="{% url 'teacher' %}" class="text-sm transition hover:text-primary lg:text-base {% if request.path == '/teacher' %}font-semibold text-primary{% endif %}">О преподавателях</a>
+      <a href="{% url 'contacts' %}" class="text-sm transition hover:text-primary lg:text-base {% if request.path == '/contacts' %}font-semibold text-primary{% endif %}">Контакты</a>
+      <a href="{% url 'blog' %}" class="text-sm transition hover:text-primary lg:text-base {% if request.path == '/blog' or request.path|slice:':6' == '/blog/' %}font-semibold text-primary{% endif %}">Блог</a>
     </nav>
 
     <div class="flex items-center gap-2 sm:gap-3">
@@ -93,18 +93,18 @@
         </summary>
         <div class="ml-4 mt-2 flex flex-col gap-2 border-l-2 border-primary/35 pl-3">
           <span class="px-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Актёрское мастерство</span>
-          <a href="{% url 'acting' %}" onclick="document.getElementById('nav-mobile').close()" class="block rounded-md px-3 py-2.5 text-sm transition hover:bg-muted {% if request.path == '/acting/' %}bg-muted font-semibold text-primary{% endif %}">Программа курса</a>
-          <a href="{% url 'acting_probnoe' %}" onclick="document.getElementById('nav-mobile').close()" class="block rounded-md px-3 py-2.5 text-sm transition hover:bg-muted {% if request.path == '/acting/probnoe/' %}bg-muted font-semibold text-primary{% endif %}">
+          <a href="{% url 'acting' %}" onclick="document.getElementById('nav-mobile').close()" class="block rounded-md px-3 py-2.5 text-sm transition hover:bg-muted {% if request.path == '/acting' %}bg-muted font-semibold text-primary{% endif %}">Программа курса</a>
+          <a href="{% url 'acting_probnoe' %}" onclick="document.getElementById('nav-mobile').close()" class="block rounded-md px-3 py-2.5 text-sm transition hover:bg-muted {% if request.path == '/acting/probnoe' %}bg-muted font-semibold text-primary{% endif %}">
             <span class="block font-medium">Пробное занятие</span>
             <span class="mt-1 block text-xs leading-snug text-muted-foreground">Тот же зал и преподаватель — без оплаты за первый визит</span>
           </a>
-          <a href="{% url 'oratory' %}" onclick="document.getElementById('nav-mobile').close()" class="rounded-lg p-3 text-base transition hover:bg-muted hover:text-primary {% if request.path == '/oratory/' %}bg-muted font-semibold text-primary{% endif %}">Ораторское искусство</a>
-          <a href="{% url 'acting_cards' %}" onclick="document.getElementById('nav-mobile').close()" class="rounded-lg p-3 text-base transition hover:bg-muted hover:text-primary {% if request.path == '/acting-cards/' %}bg-muted font-semibold text-primary{% endif %}">Актёрские визитки</a>
+          <a href="{% url 'oratory' %}" onclick="document.getElementById('nav-mobile').close()" class="rounded-lg p-3 text-base transition hover:bg-muted hover:text-primary {% if request.path == '/oratory' %}bg-muted font-semibold text-primary{% endif %}">Ораторское искусство</a>
+          <a href="{% url 'acting_cards' %}" onclick="document.getElementById('nav-mobile').close()" class="rounded-lg p-3 text-base transition hover:bg-muted hover:text-primary {% if request.path == '/acting-cards' %}bg-muted font-semibold text-primary{% endif %}">Актёрские визитки</a>
         </div>
       </details>
-      <a href="{% url 'teacher' %}" onclick="document.getElementById('nav-mobile').close()" class="rounded-lg p-3 text-lg transition hover:bg-muted hover:text-primary {% if request.path == '/teacher/' %}bg-muted font-semibold text-primary{% endif %}">О преподавателях</a>
-      <a href="{% url 'contacts' %}" onclick="document.getElementById('nav-mobile').close()" class="rounded-lg p-3 text-lg transition hover:bg-muted hover:text-primary {% if request.path == '/contacts/' %}bg-muted font-semibold text-primary{% endif %}">Контакты</a>
-      <a href="{% url 'blog' %}" onclick="document.getElementById('nav-mobile').close()" class="rounded-lg p-3 text-lg transition hover:bg-muted hover:text-primary {% if request.path == '/blog/' or request.path|slice:':6' == '/blog/' %}bg-muted font-semibold text-primary{% endif %}">Блог</a>
+      <a href="{% url 'teacher' %}" onclick="document.getElementById('nav-mobile').close()" class="rounded-lg p-3 text-lg transition hover:bg-muted hover:text-primary {% if request.path == '/teacher' %}bg-muted font-semibold text-primary{% endif %}">О преподавателях</a>
+      <a href="{% url 'contacts' %}" onclick="document.getElementById('nav-mobile').close()" class="rounded-lg p-3 text-lg transition hover:bg-muted hover:text-primary {% if request.path == '/contacts' %}bg-muted font-semibold text-primary{% endif %}">Контакты</a>
+      <a href="{% url 'blog' %}" onclick="document.getElementById('nav-mobile').close()" class="rounded-lg p-3 text-lg transition hover:bg-muted hover:text-primary {% if request.path == '/blog' or request.path|slice:':6' == '/blog/' %}bg-muted font-semibold text-primary{% endif %}">Блог</a>
       <div class="mt-4 border-t border-border pt-4">
         <button type="button" onclick="document.getElementById('nav-mobile').close(); document.getElementById('dlg-phone-mobile-menu').showModal();" class="inline-flex h-11 w-full items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90">Записаться на курс</button>
       </div>

@@ -9,6 +9,7 @@ import bleach
 from django.conf import settings
 from django.http import HttpRequest, HttpResponse, HttpResponseBadRequest, HttpResponseRedirect
 from django.shortcuts import render
+from django.utils.html import escape
 from django.utils.safestring import mark_safe
 from django.views.decorators.http import require_http_methods
 
@@ -43,6 +44,7 @@ def _ctx(
         "page_title": title,
         "page_description": description,
         "canonical_url": f"{origin}{canonical_path}",
+        "robots_meta": "index, follow",
     }
     if extra:
         ctx.update(extra)
@@ -78,41 +80,57 @@ PAGE_SLUGS: dict[str, tuple[str, str, str]] = {
     "teacher": (
         "Преподаватели | Казбек Меретуков",
         "Казбек Меретуков — режиссёр телесериалов, ТЕФИ-2012. Курсы актёрского и ораторского мастерства в Москве.",
-        "/teacher/",
+        "/teacher",
     ),
     "contacts": (
         "Контакты | Казбек Меретуков",
         "Адрес, телефон и форма записи на курсы школы Казбека Меретукова в Москве.",
-        "/contacts/",
+        "/contacts",
     ),
     "team": (
         "Команда школы | Казбек Меретуков",
         "Преподаватели актёрского и ораторского мастерства школы Казбека Меретукова.",
-        "/team/",
+        "/team",
     ),
     "subscribe": (
         "Подписаться — Telegram | Казбек Меретуков",
         "Материалы, новости и анонсы актёрской школы в Telegram.",
-        "/subscribe/",
+        "/subscribe",
     ),
     "realtors": (
-        "Актёрское мастерство для риелторов | Казбек Меретуков",
-        "Переговоры, презентации, уверенность на показах и сделках.",
-        "/realtors/",
+        "Ораторское мастерство для риелторов | Казбек Меретуков",
+        "Курс для риелторов: презентации объектов, переговоры, холодные звонки. Москва.",
+        "/realtors",
     ),
     "reviews": (
-        "Отзывы | Казбек Меретуков",
+        "Отзывы учеников | Казбек Меретуков",
         "Отзывы учеников школы актёрского и ораторского мастерства.",
-        "/reviews/",
+        "/reviews",
     ),
     "showreel": (
-        "Шоурил | Казбек Меретуков",
-        "Шоурил школы и примеры работ.",
-        "/showreel/",
+        "Актёрский шоурил | Казбек Меретуков",
+        "Монтаж актёрского шоурила с режиссёрской поддержкой: подборка сцен, готовый материал для кастингов и агентств.",
+        "/showreel",
     ),
-    "settings": ("Настройки", "Служебная страница.", "/settings/"),
-    "metrika-goal": ("Цель Метрики", "Служебная страница.", "/metrika-goal/"),
+    "settings": ("Настройки", "Служебная страница.", "/settings"),
+    "metrika-goal": ("Цель Метрики", "Служебная страница.", "/metrika-goal"),
 }
+
+STATIC_SITEMAP_PATHS = [
+    ("", "1.0", "weekly"),
+    ("acting", "0.9", "weekly"),
+    ("acting/probnoe", "0.85", "weekly"),
+    ("oratory", "0.9", "weekly"),
+    ("acting-cards", "0.9", "weekly"),
+    ("teacher", "0.8", "monthly"),
+    ("team", "0.7", "monthly"),
+    ("reviews", "0.7", "weekly"),
+    ("contacts", "0.6", "monthly"),
+    ("showreel", "0.7", "monthly"),
+    ("realtors", "0.8", "monthly"),
+    ("blog", "0.8", "weekly"),
+    ("subscribe", "0.5", "monthly"),
+]
 
 
 def home(request: HttpRequest) -> HttpResponse:
@@ -267,7 +285,7 @@ def blog_list(request: HttpRequest) -> HttpResponse:
         request,
         "Блог школы | Казбек Меретуков",
         "Материалы и новости школы: ораторика, актёрское мастерство, истории учеников.",
-        canonical_path="/blog/",
+        canonical_path="/blog",
         extra={"posts": items, "content": _attach_content(request)},
     )
     return render(request, "pages/blog_list.html", ctx)
@@ -284,7 +302,7 @@ def blog_detail(request: HttpRequest, slug: str) -> HttpResponse:
                 request,
                 "Статья не найдена",
                 "Такой записи в блоге нет.",
-                canonical_path=f"/blog/{slug}/",
+                canonical_path=f"/blog/{slug}",
                 extra={"slug": slug, "content": _attach_content(request)},
             ),
             status=404,
@@ -334,7 +352,7 @@ def blog_detail(request: HttpRequest, slug: str) -> HttpResponse:
         request,
         f"{meta_title} | Блог",
         desc or "Статья блога школы Казбека Меретукова.",
-        canonical_path=f"/blog/{slug_final}/",
+        canonical_path=f"/blog/{slug_final}",
         extra={
             "post": post,
             "body_html": safe_html,
@@ -387,14 +405,14 @@ def _acting_json_ld(
             "Профессиональное обучение актёрскому мастерству от режиссёра телесериалов. "
             "Работа на камеру, съёмка короткометражного фильма, практические упражнения. Продолжительность около 3 месяцев."
         ),
-        "url": f"{origin}/acting/",
+        "url": f"{origin}/acting",
         "timeRequired": "P3M",
         "offers": {
             "@type": "Offer",
             "price": "3000",
             "priceCurrency": "RUB",
             "availability": "https://schema.org/InStock",
-            "url": f"{origin}/acting/",
+            "url": f"{origin}/acting",
         },
         "provider": {
             "@type": "Organization",
@@ -405,7 +423,7 @@ def _acting_json_ld(
         "instructor": {
             "@type": "Person",
             "name": "Казбек Меретуков",
-            "url": f"{origin}/teacher/",
+            "url": f"{origin}/teacher",
             "jobTitle": "Режиссёр, преподаватель",
         },
     }
@@ -414,7 +432,7 @@ def _acting_json_ld(
         "@type": "Person",
         "name": "Казбек Меретуков",
         "jobTitle": "Режиссёр, преподаватель актёрского мастерства",
-        "url": f"{origin}/teacher/",
+        "url": f"{origin}/teacher",
         "award": "ТЭФИ",
         "worksFor": {
             "@type": "Organization",
@@ -471,7 +489,7 @@ def _acting_json_ld(
                 "@type": "ListItem",
                 "position": 2,
                 "name": "Актёрское мастерство",
-                "item": f"{origin}/acting/",
+                "item": f"{origin}/acting",
             },
         ],
     }
@@ -513,7 +531,7 @@ def course_acting(request: HttpRequest) -> HttpResponse:
         "Курс актёрского мастерства в Москве от 3000 ₽, 3 месяца. Режиссёр Казбек Меретуков, ТЭФИ. "
         "Актёрское искусство, работа на камеру, театральная база и кино. Пробное бесплатно."
     )
-    ctx = _ctx(request, title, desc, canonical_path="/acting/")
+    ctx = _ctx(request, title, desc, canonical_path="/acting")
     ctx.update(
         {
             "content": content,
@@ -540,7 +558,7 @@ def course_acting(request: HttpRequest) -> HttpResponse:
             "show_blog": True,
             "breadcrumbs": [
                 {"label": "Главная", "path": "/"},
-                {"label": "Актёрское мастерство", "path": "/acting/"},
+                {"label": "Актёрское мастерство", "path": "/acting"},
             ],
             **_acting_json_ld(origin, reviews, acting_faq),
         }
@@ -571,7 +589,7 @@ def course_acting_probnoe(request: HttpRequest) -> HttpResponse:
         "description": (
             "Запись на пробное занятие в школе актёрского мастерства. Связана с курсом, отдельный URL и контент от полной программы."
         ),
-        "url": f"{origin}/acting/probnoe/",
+        "url": f"{origin}/acting/probnoe",
         "isPartOf": {"@type": "WebSite", "name": "Казбек Меретуков", "url": origin + "/"},
     }
     bc = {
@@ -579,8 +597,8 @@ def course_acting_probnoe(request: HttpRequest) -> HttpResponse:
         "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Главная", "item": origin + "/"},
-            {"@type": "ListItem", "position": 2, "name": "Актёрское мастерство", "item": f"{origin}/acting/"},
-            {"@type": "ListItem", "position": 3, "name": "Пробное занятие", "item": f"{origin}/acting/probnoe/"},
+            {"@type": "ListItem", "position": 2, "name": "Актёрское мастерство", "item": f"{origin}/acting"},
+            {"@type": "ListItem", "position": 3, "name": "Пробное занятие", "item": f"{origin}/acting/probnoe"},
         ],
     }
 
@@ -589,7 +607,7 @@ def course_acting_probnoe(request: HttpRequest) -> HttpResponse:
         "Пробное занятие по актерскому мастерству в Москве: тот же зал и преподаватель, что на курсе. "
         "Фото с занятий, отзывы, запись на удобную дату. Режиссёр Казбек Меретуков."
     )
-    ctx = _ctx(request, title, desc, canonical_path="/acting/probnoe/")
+    ctx = _ctx(request, title, desc, canonical_path="/acting/probnoe")
     ctx.update(
         {
             "content": content,
@@ -611,8 +629,8 @@ def course_acting_probnoe(request: HttpRequest) -> HttpResponse:
             "show_blog": False,
             "breadcrumbs": [
                 {"label": "Главная", "path": "/"},
-                {"label": "Актёрское мастерство", "path": "/acting/"},
-                {"label": "Пробное занятие", "path": "/acting/probnoe/"},
+                {"label": "Актёрское мастерство", "path": "/acting"},
+                {"label": "Пробное занятие", "path": "/acting/probnoe"},
             ],
             "json_ld_webpage": mark_safe(json.dumps(web_page, ensure_ascii=False)),
             "json_ld_bc": mark_safe(json.dumps(bc, ensure_ascii=False)),
@@ -648,14 +666,14 @@ def course_oratory(request: HttpRequest) -> HttpResponse:
         "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Главная", "item": origin + "/"},
-            {"@type": "ListItem", "position": 2, "name": "Ораторское искусство", "item": f"{origin}/oratory/"},
+            {"@type": "ListItem", "position": 2, "name": "Ораторское искусство", "item": f"{origin}/oratory"},
         ],
     }
     title = "Курсы ораторского мастерства | Казбек Меретуков"
     desc = (
         "Уверенные публичные выступления, голос и дикция, работа со страхом сцены. Курсы в Москве."
     )
-    ctx = _ctx(request, title, desc, canonical_path="/oratory/")
+    ctx = _ctx(request, title, desc, canonical_path="/oratory")
     ctx.update(
         {
             "content": content,
@@ -675,7 +693,7 @@ def course_oratory(request: HttpRequest) -> HttpResponse:
             "show_team": False,
             "breadcrumbs": [
                 {"label": "Главная", "path": "/"},
-                {"label": "Ораторское мастерство", "path": "/oratory/"},
+                {"label": "Ораторское мастерство", "path": "/oratory"},
             ],
             "json_ld_bc": mark_safe(json.dumps(bc, ensure_ascii=False)),
         }
@@ -706,12 +724,12 @@ def course_acting_cards(request: HttpRequest) -> HttpResponse:
         "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Главная", "item": origin + "/"},
-            {"@type": "ListItem", "position": 2, "name": "Актёрские визитки", "item": f"{origin}/acting-cards/"},
+            {"@type": "ListItem", "position": 2, "name": "Актёрские визитки", "item": f"{origin}/acting-cards"},
         ],
     }
     title = "Актёрская видеовизитка | Казбек Меретуков"
     desc = "Съёмка актёрской визитки с режиссёром: подготовка, 4K, монтаж."
-    ctx = _ctx(request, title, desc, canonical_path="/acting-cards/")
+    ctx = _ctx(request, title, desc, canonical_path="/acting-cards")
     ctx.update(
         {
             "content": content,
@@ -732,7 +750,7 @@ def course_acting_cards(request: HttpRequest) -> HttpResponse:
             "show_acting_cta": False,
             "breadcrumbs": [
                 {"label": "Главная", "path": "/"},
-                {"label": "Актёрские визитки", "path": "/acting-cards/"},
+                {"label": "Актёрские визитки", "path": "/acting-cards"},
             ],
             "json_ld_bc": mark_safe(json.dumps(bc, ensure_ascii=False)),
         }
@@ -740,13 +758,114 @@ def course_acting_cards(request: HttpRequest) -> HttpResponse:
     return render(request, "pages/course_acting_cards.html", ctx)
 
 
+def robots_txt(request: HttpRequest) -> HttpResponse:
+    origin = settings.SITE_CANONICAL_ORIGIN.rstrip("/")
+    body = "\n".join(
+        [
+            "User-agent: *",
+            "Allow: /",
+            "Disallow: /admin",
+            "Disallow: /settings",
+            "Disallow: /metrika-goal",
+            "Disallow: /null",
+            "Disallow: /*?",
+            "",
+            f"Sitemap: {origin}/sitemap.xml",
+            "",
+            "User-agent: Yandex",
+            "Allow: /",
+            "Disallow: /admin",
+            "Disallow: /settings",
+            "Disallow: /metrika-goal",
+            "Disallow: /null",
+            "Disallow: /*?",
+            "Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&_ym_uid&_ym_d&_ym_is_ad&etext&ybaip&source_type",
+            "",
+        ]
+    )
+    return HttpResponse(body, content_type="text/plain; charset=utf-8")
+
+
+def sitemap_xml(request: HttpRequest) -> HttpResponse:
+    origin = settings.SITE_CANONICAL_ORIGIN.rstrip("/")
+    urls: list[tuple[str, str, str, str]] = []
+    for path, priority, changefreq in STATIC_SITEMAP_PATHS:
+        loc = f"{origin}/{path}" if path else f"{origin}/"
+        urls.append((loc, priority, changefreq, ""))
+
+    page = 1
+    while page <= 20:
+        posts, total_pages = yandex.fetch_blog_paginated(settings.YANDEX_GALLERY_URL, page=page, per_page=100)
+        for post in posts:
+            slug = str(post.get("slug") or "").strip("/")
+            if not slug:
+                continue
+            lastmod = str(post.get("updated_at") or post.get("created_at") or "")[:10]
+            urls.append((f"{origin}/blog/{slug}", "0.7", "monthly", lastmod))
+        if page >= total_pages:
+            break
+        page += 1
+
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for loc, priority, changefreq, lastmod in urls:
+        lines.append("  <url>")
+        lines.append(f"    <loc>{escape(loc)}</loc>")
+        if lastmod:
+            lines.append(f"    <lastmod>{escape(lastmod)}</lastmod>")
+        lines.append(f"    <changefreq>{changefreq}</changefreq>")
+        lines.append(f"    <priority>{priority}</priority>")
+        lines.append("  </url>")
+    lines.append("</urlset>")
+    return HttpResponse("\n".join(lines), content_type="application/xml; charset=utf-8")
+
+
+def _breadcrumb_json(origin: str, name: str, path: str) -> str:
+    data = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Главная", "item": origin + "/"},
+            {"@type": "ListItem", "position": 2, "name": name, "item": origin + path},
+        ],
+    }
+    return mark_safe(json.dumps(data, ensure_ascii=False))
+
+
 def site_page(request: HttpRequest, slug: str) -> HttpResponse:
     if slug not in PAGE_SLUGS:
         slug = "contacts"
     title, desc, path = PAGE_SLUGS[slug]
     content = _attach_content(request)
+    origin = settings.SITE_CANONICAL_ORIGIN.rstrip("/")
+    reviews = yandex.fetch_gallery_list(settings.YANDEX_GALLERY_URL, "reviews")
+    team = yandex.fetch_gallery_list(settings.YANDEX_GALLERY_URL, "team")
+    gallery = yandex.fetch_gallery_list(settings.YANDEX_GALLERY_URL, "gallery")
+    blog_chunk, _ = yandex.fetch_blog_paginated(settings.YANDEX_GALLERY_URL, page=1, per_page=6)
+    _norm_rating_reviews(reviews)
+    ctx = _ctx(
+        request,
+        title,
+        desc,
+        canonical_path=path,
+        extra={
+            "content": content,
+            "slug": slug,
+            "reviews": reviews,
+            "team": team,
+            "gallery": gallery,
+            "blog": blog_chunk[:6],
+            "phone": content.get("phone") or "+7 (999) 123-45-67",
+            "email": content.get("email") or "info@school.ru",
+            "address": content.get("address") or "Москва",
+            "working_hours": content.get("working_hours") or "Ежедневно: 10:00 - 21:00",
+            "telegram_url": content.get("telegram_url") or "https://t.me/meretukovbot",
+            "json_ld_bc": _breadcrumb_json(origin, title.split("|")[0].strip(), path),
+        },
+    )
+    if slug in {"settings", "metrika-goal"}:
+        ctx["robots_meta"] = "noindex, nofollow"
     return render(
         request,
-        "pages/under_construction.html",
-        _ctx(request, title, desc, canonical_path=path, extra={"content": content}),
+        "pages/site_page.html",
+        ctx,
     )

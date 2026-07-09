@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+{% block extra_head %}
+<script type="application/ld+json">{{ json_ld_bc }}</script>
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-background text-foreground">
+  <section class="px-4 pt-28 pb-12 md:pt-36 md:pb-20">
+    <div class="container mx-auto">
+      <div class="mx-auto max-w-4xl text-center">
+        {% if slug == "teacher" %}
+          <p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">Преподаватели</p>
+          <h1 class="mb-5 text-3xl font-bold sm:text-4xl md:text-6xl">Казбек Меретуков и преподаватели школы</h1>
+          <p class="mx-auto max-w-3xl text-base leading-relaxed text-muted-foreground md:text-xl">Режиссёр телесериалов, преподаватели актёрского и ораторского мастерства, практические занятия для взрослых в Москве.</p>
+        {% elif slug == "contacts" %}
+          <p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">Контакты</p>
+          <h1 class="mb-5 text-3xl font-bold sm:text-4xl md:text-6xl">Связаться со школой Казбека Меретукова</h1>
+          <p class="mx-auto max-w-3xl text-base leading-relaxed text-muted-foreground md:text-xl">Оставьте заявку, напишите в Telegram или позвоните — подскажем ближайшую дату пробного занятия.</p>
+        {% elif slug == "team" %}
+          <p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">Команда</p>
+          <h1 class="mb-5 text-3xl font-bold sm:text-4xl md:text-6xl">Преподаватели актёрского мастерства</h1>
+          <p class="mx-auto max-w-3xl text-base leading-relaxed text-muted-foreground md:text-xl">Профессионалы, которые помогают раскрыть голос, тело, внимание и свободу перед камерой.</p>
+        {% elif slug == "reviews" %}
+          <p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">Отзывы</p>
+          <h1 class="mb-5 text-3xl font-bold sm:text-4xl md:text-6xl">Отзывы учеников о курсах</h1>
+          <p class="mx-auto max-w-3xl text-base leading-relaxed text-muted-foreground md:text-xl">Истории людей, которые прошли занятия по актёрскому и ораторскому мастерству.</p>
+        {% elif slug == "realtors" %}
+          <p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">Для риелторов</p>
+          <h1 class="mb-5 text-3xl font-bold sm:text-4xl md:text-6xl">Ораторское мастерство для риелторов</h1>
+          <p class="mx-auto max-w-3xl text-base leading-relaxed text-muted-foreground md:text-xl">Презентации объектов, переговоры, холодные звонки и уверенная речь на показах и сделках.</p>
+        {% elif slug == "showreel" %}
+          <p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">Шоурил</p>
+          <h1 class="mb-5 text-3xl font-bold sm:text-4xl md:text-6xl">Актёрский шоурил и видеовизитка</h1>
+          <p class="mx-auto max-w-3xl text-base leading-relaxed text-muted-foreground md:text-xl">Материал для кастингов: подготовка, режиссёрская поддержка, съёмка и монтаж.</p>
+        {% elif slug == "subscribe" %}
+          <p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">Telegram</p>
+          <h1 class="mb-5 text-3xl font-bold sm:text-4xl md:text-6xl">Материалы и анонсы школы в Telegram</h1>
+          <p class="mx-auto max-w-3xl text-base leading-relaxed text-muted-foreground md:text-xl">Новости наборов, даты пробных занятий, полезные материалы по актёрскому мастерству и речи.</p>
+        {% else %}
+          <h1 class="mb-5 text-3xl font-bold sm:text-4xl md:text-6xl">{{ page_title }}</h1>
+          <p class="mx-auto max-w-3xl text-base leading-relaxed text-muted-foreground md:text-xl">{{ page_description }}</p>
+        {% endif %}
+
+        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <button type="button" onclick="document.getElementById('site-page-lead').scrollIntoView({behavior:'smooth'})" class="inline-flex h-11 items-center justify-center rounded-md bg-primary px-8 text-sm font-semibold text-primary-foreground hover:bg-primary/90">Оставить заявку</button>
+          <a href="{{ telegram_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-11 items-center justify-center rounded-md border border-input px-8 text-sm font-semibold hover:bg-accent hover:text-accent-foreground">Написать в Telegram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% if slug == "teacher" %}
+  <section class="px-4 py-12 md:py-20">
+    <div class="container mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2">
+      <div class="overflow-hidden rounded-2xl bg-card shadow-2xl">
+        <img src="https://st.business-key.com/i/files/45470/2024/02/1707986927.jpg" alt="Казбек Меретуков" class="h-full w-full object-cover" loading="lazy">
+      </div>
+      <div class="space-y-5">
+        <h2 class="text-3xl font-bold md:text-5xl">Казбек Меретуков</h2>
+        <p class="text-lg font-semibold text-primary">Режиссёр, преподаватель актёрского мастерства</p>
+        <p class="leading-relaxed text-muted-foreground">Практические занятия строятся вокруг работы с вниманием, текстом, камерой и живым действием. Цель курса — не теория ради теории, а уверенность в кадре и на сцене.</p>
+        <ul class="space-y-3 text-muted-foreground">
+          <li>• Режиссёр телесериалов и педагог с практическим опытом.</li>
+          <li>• Работа с актёрской свободой, текстом, партнёром и камерой.</li>
+          <li>• Подход для новичков и тех, кто хочет системно развиваться.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if slug == "team" or slug == "teacher" %}
+  <section class="bg-card/30 px-4 py-12 md:py-20">
+    <div class="container mx-auto">
+      <h2 class="mb-8 text-center text-2xl font-bold md:text-4xl">Команда школы</h2>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {% for member in team %}
+        <article class="overflow-hidden rounded-lg border border-border bg-card">
+          {% if member.photo_url %}
+          <img src="{{ member.photo_url }}" alt="{{ member.name }} — {{ member.role }}" class="aspect-[3/4] w-full object-cover" loading="lazy">
+          {% endif %}
+          <div class="p-6">
+            <h3 class="text-xl font-bold">{{ member.name }}</h3>
+            <p class="mt-1 font-semibold text-primary">{{ member.role }}</p>
+            {% if member.bio %}<p class="mt-4 line-clamp-5 text-sm leading-relaxed text-muted-foreground">{{ member.bio }}</p>{% endif %}
+          </div>
+        </article>
+        {% empty %}
+        <p class="text-center text-muted-foreground md:col-span-3">Информация о команде скоро появится.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if slug == "reviews" %}
+  <section class="px-4 py-12 md:py-20">
+    <div class="container mx-auto">
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {% for review in reviews %}
+        <article class="rounded-lg border border-border bg-card p-6">
+          <div class="mb-4 flex items-center gap-3">
+            {% if review.image_url %}<img src="{{ review.image_url }}" alt="Фотография ученика {{ review.name }}" class="h-14 w-14 rounded-full object-cover" loading="lazy">{% endif %}
+            <div>
+              <h2 class="font-semibold">{{ review.name }}</h2>
+              <p class="text-sm text-primary">★★★★★</p>
+            </div>
+          </div>
+          <p class="text-sm leading-relaxed text-muted-foreground">{{ review.text }}</p>
+        </article>
+        {% empty %}
+        <p class="text-muted-foreground">Отзывы скоро появятся.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if slug == "contacts" %}
+  <section class="px-4 py-12 md:py-20">
+    <div class="container mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
+      <div class="rounded-lg border border-border bg-card p-6">
+        <h2 class="mb-2 text-xl font-bold">Телефон</h2>
+        <a class="text-primary hover:underline" href="tel:{{ phone|cut:' '|cut:'-'|cut:'('|cut:')' }}">{{ phone }}</a>
+      </div>
+      <div class="rounded-lg border border-border bg-card p-6">
+        <h2 class="mb-2 text-xl font-bold">Адрес</h2>
+        <p class="text-muted-foreground">{{ address }}</p>
+      </div>
+      <div class="rounded-lg border border-border bg-card p-6">
+        <h2 class="mb-2 text-xl font-bold">Время</h2>
+        <p class="text-muted-foreground">{{ working_hours }}</p>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if slug == "realtors" %}
+  <section class="bg-card/30 px-4 py-12 md:py-20">
+    <div class="container mx-auto">
+      <h2 class="mb-8 text-center text-2xl font-bold md:text-4xl">Что отрабатываем на курсе</h2>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-lg border border-border bg-card p-6"><h3 class="mb-2 font-bold">Презентация объекта</h3><p class="text-sm text-muted-foreground">Чёткая структура рассказа, акценты, работа с возражениями.</p></div>
+        <div class="rounded-lg border border-border bg-card p-6"><h3 class="mb-2 font-bold">Переговоры</h3><p class="text-sm text-muted-foreground">Уверенность, паузы, аргументация и удержание внимания клиента.</p></div>
+        <div class="rounded-lg border border-border bg-card p-6"><h3 class="mb-2 font-bold">Холодные звонки</h3><p class="text-sm text-muted-foreground">Голос, темп, первые фразы и переход к договорённости.</p></div>
+        <div class="rounded-lg border border-border bg-card p-6"><h3 class="mb-2 font-bold">Публичная подача</h3><p class="text-sm text-muted-foreground">Как говорить спокойно, убедительно и профессионально.</p></div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if slug == "showreel" %}
+  <section class="px-4 py-12 md:py-20">
+    <div class="container mx-auto max-w-5xl">
+      <div class="relative aspect-video overflow-hidden rounded-2xl bg-black shadow-2xl">
+        <iframe class="absolute inset-0 h-full w-full border-0" src="https://player.vimeo.com/video/997321722?badge=0&autopause=0&player_id=0&app_id=58479" title="Актёрская видеовизитка" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" loading="lazy"></iframe>
+      </div>
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        <div class="rounded-lg border border-border bg-card p-6"><h2 class="mb-2 font-bold">Подготовка</h2><p class="text-sm text-muted-foreground">Подбор материала и режиссёрская работа перед съёмкой.</p></div>
+        <div class="rounded-lg border border-border bg-card p-6"><h2 class="mb-2 font-bold">Съёмка</h2><p class="text-sm text-muted-foreground">Работа перед камерой, крупные планы и естественное поведение в кадре.</p></div>
+        <div class="rounded-lg border border-border bg-card p-6"><h2 class="mb-2 font-bold">Монтаж</h2><p class="text-sm text-muted-foreground">Готовый материал для кастингов, агентств и самопрезентации.</p></div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if slug == "subscribe" %}
+  <section class="bg-card/30 px-4 py-12 md:py-20">
+    <div class="container mx-auto max-w-3xl text-center">
+      <h2 class="mb-4 text-2xl font-bold md:text-4xl">Подписаться на Telegram</h2>
+      <p class="mb-6 text-muted-foreground">В канале публикуем даты занятий, полезные материалы и новости набора.</p>
+      <a href="{{ telegram_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 items-center justify-center rounded-md bg-primary px-8 text-sm font-semibold text-primary-foreground hover:bg-primary/90">Открыть Telegram</a>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if blog and slug != "reviews" %}
+  <section class="px-4 py-12 md:py-20">
+    <div class="container mx-auto">
+      <h2 class="mb-8 text-center text-2xl font-bold md:text-4xl">Материалы школы</h2>
+      <div class="grid gap-6 md:grid-cols-3">
+        {% for post in blog %}
+          {% if post.slug %}
+          <a href="{% url 'blog_post' post.slug %}" class="rounded-lg border border-border bg-card p-6 transition hover:border-primary/40">
+            <h3 class="font-bold">{{ post.title }}</h3>
+            <p class="mt-2 text-sm text-muted-foreground">{{ post.excerpt|default:post.content|truncatechars:140 }}</p>
+          </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <section id="site-page-lead" class="bg-card px-4 py-12 md:py-20">
+    <div class="container mx-auto max-w-xl">
+      {% include "includes/lead_form.html" with lead_source=slug lead_course=slug title="Оставить заявку" description="Оставьте номер телефона, и мы свяжемся с вами." button_text="Отправить заявку" next_url=request.path %}
+    </div>
+  </section>
+</div>
+{% endblock %}
