@@ -16,18 +16,36 @@ from django.views.decorators.http import require_http_methods
 from integrations import yandex
 
 from .acting_faq import ACTING_FAQ_INTRO, ACTING_FAQ_TITLE, merge_acting_seo_faq_with_api
-from .seats import seats_remaining
 from .utils_dates import format_date_ru
+
+
+TEST_REVIEW_NAMES = {
+    "Мария Петрова",
+    "Андрей Соколов",
+    "Екатерина Волкова",
+    "Дмитрий Новиков",
+    "Анна Смирнова",
+    "Сергей Иванов",
+}
+
+ATTRIBUTION_KEYS = (
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_content",
+    "utm_term",
+    "yclid",
+    "gclid",
+    "referrer",
+)
 
 
 def phone_to_digits(masked: str) -> str:
     digits = re.sub(r"\D", "", masked or "")
     if len(digits) == 10 and digits.startswith("9"):
         return "7" + digits
-    if len(digits) == 11 and digits.startswith("8"):
-        return "7" + digits[1:]
-    if len(digits) >= 11:
-        return digits if digits.startswith("7") else "7" + digits[-10:]
+    if len(digits) == 11:
+        return "7" + digits[1:] if digits.startswith("8") else digits
     return digits
 
 
@@ -45,6 +63,10 @@ def _ctx(
         "page_description": description,
         "canonical_url": f"{origin}{canonical_path}",
         "robots_meta": "index, follow",
+        "og_image_url": (
+            "https://cdn.poehali.dev/projects/d006fe31-f11a-48d3-ba82-54149e58d318/"
+            "files/0c090e0f-2880-4f27-8c3e-d4c43afc5fda.jpg"
+        ),
     }
     if extra:
         ctx.update(extra)
@@ -55,6 +77,29 @@ def _attach_content(request: HttpRequest) -> dict[str, str]:
     if not hasattr(request, "_content_map"):
         request._content_map = yandex.fetch_content_map(settings.YANDEX_CONTENT_URL)  # type: ignore[attr-defined]
     return request._content_map  # type: ignore[attr-defined]
+
+
+def _contact_details(content: dict[str, str]) -> tuple[str, str, str, str]:
+    return (
+        content.get("phone") or settings.SITE_PHONE,
+        content.get("address") or settings.SITE_ADDRESS,
+        content.get("working_hours") or settings.SITE_WORKING_HOURS,
+        content.get("email") or settings.SITE_EMAIL,
+    )
+
+
+def _explicit_seats(value: str | None) -> int | None:
+    """Показываем остаток мест только когда он явно пришёл из CMS."""
+    try:
+        seats = int(str(value).strip())
+    except (TypeError, ValueError):
+        return None
+    return seats if 0 <= seats <= 100 else None
+
+
+def _public_reviews(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Не публикуем демонстрационные отзывы из V0004 как отзывы учеников."""
+    return [row for row in rows if str(row.get("name") or "").strip() not in TEST_REVIEW_NAMES]
 
 
 ACTING_SKILLS = [
@@ -135,7 +180,7 @@ STATIC_SITEMAP_PATHS = [
 
 def home(request: HttpRequest) -> HttpResponse:
     content = _attach_content(request)
-    reviews = yandex.fetch_gallery_list(settings.YANDEX_GALLERY_URL, "reviews")
+    reviews = _public_reviews(yandex.fetch_gallery_list(settings.YANDEX_GALLERY_URL, "reviews"))
     blog_items, _ = yandex.fetch_blog_paginated(settings.YANDEX_GALLERY_URL, page=1, per_page=100)
     team = yandex.fetch_gallery_list(settings.YANDEX_GALLERY_URL, "team")
     gallery = yandex.fetch_gallery_list(settings.YANDEX_GALLERY_URL, "gallery")
@@ -146,24 +191,22 @@ def home(request: HttpRequest) -> HttpResponse:
         except (TypeError, ValueError):
             r["rating"] = 5
 
-    phone = content.get("phone") or "+7 (999) 123-45-67"
-    address = content.get("address") or "Москва"
-    working_hours = content.get("working_hours") or "Ежедневно: 10:00 - 21:00"
-    trial_date = format_date_ru(content.get("trial_date")) if content.get("trial_date") else "25 марта 2026"
-    course_start = format_date_ru(content.get("course_start_date")) if content.get("course_start_date") else "1 апреля 2026"
-    oratory_trial = format_date_ru(content.get("oratory_trial_date")) if content.get("oratory_trial_date") else "27 марта 2026"
+    phone, address, working_hours, _ = _contact_details(content)
+    trial_date = format_date_ru(content.get("trial_date"))
+    course_start = format_date_ru(content.get("course_start_date"))
+    oratory_trial = format_date_ru(content.get("oratory_trial_date"))
     oratory_start = (
         format_date_ru(content.get("oratory_course_start_date"))
         if content.get("oratory_course_start_date")
-        else "3 апреля 2026"
+        else "дата уточняется"
     )
     cards_start = (
         format_date_ru(content.get("acting_cards_start_date"))
         if content.get("acting_cards_start_date")
-        else "15 марта 2026"
+        else "дата уточняется"
     )
 
-    avg_rating = "5.0"
+    avg_rating = ""
     if reviews:
         s = sum(int(r.get("rating") or 5) for r in reviews)
         avg_rating = f"{s / len(reviews):.1f}"
@@ -199,9 +242,9 @@ def home(request: HttpRequest) -> HttpResponse:
         "Для взрослых и детей. Пробное занятие бесплатно."
     )
     ctx = _ctx(request, title, desc, canonical_path="/")
-    seats_acting = seats_remaining(content.get("trial_date"), max_seats=12)
-    seats_oratory = seats_remaining(content.get("oratory_trial_date"), max_seats=12)
-    seats_cards = seats_remaining(content.get("acting_cards_start_date"), max_seats=8, min_seats=2)
+    seats_acting = _explicit_seats(content.get("acting_seats_remaining"))
+    seats_oratory = _explicit_seats(content.get("oratory_seats_remaining"))
+    seats_cards = _explicit_seats(content.get("acting_cards_seats_remaining"))
 
     gallery_for_json: list[dict[str, str]] = []
     for img in gallery:
@@ -250,13 +293,31 @@ def lead_submit(request: HttpRequest) -> HttpResponse:
     source = (request.POST.get("source") or "django").strip()[:120]
     course = (request.POST.get("course") or "").strip() or None
     digits = phone_to_digits(phone_raw)
-    if len(digits) < 11:
+    if len(digits) != 11:
         return HttpResponseBadRequest("Номер указан не полностью")
+    if request.POST.get("consent") != "yes":
+        return HttpResponseBadRequest("Подтвердите согласие на обработку номера телефона")
+    utm = {
+        key: str(request.POST.get(key) or "").strip()[:1000]
+        for key in ATTRIBUTION_KEYS
+        if request.POST.get(key)
+    }
+    journey_raw = str(request.POST.get("utm_journey") or "").strip()
+    if journey_raw:
+        try:
+            journey = json.loads(journey_raw)
+            if isinstance(journey, list):
+                utm["utm_journey"] = journey[:25]
+        except (TypeError, ValueError, json.JSONDecodeError):
+            pass
     payload: dict[str, Any] = {
         "phone": digits,
         "source": source,
-        "utm": {},
+        "utm": utm,
     }
+    client_id = str(request.POST.get("ym_client_id") or "").strip()[:255]
+    if client_id:
+        payload["ym_client_id"] = client_id
     if course:
         payload["course"] = course
     ok, msg = yandex.post_lead(settings.YANDEX_LEADS_URL, payload)
@@ -295,7 +356,7 @@ def blog_detail(request: HttpRequest, slug: str) -> HttpResponse:
     _attach_content(request)
     post = yandex.fetch_blog_by_slug(settings.YANDEX_GALLERY_URL, slug)
     if not post:
-        return render(
+        response = render(
             request,
             "pages/blog_missing.html",
             _ctx(
@@ -303,10 +364,16 @@ def blog_detail(request: HttpRequest, slug: str) -> HttpResponse:
                 "Статья не найдена",
                 "Такой записи в блоге нет.",
                 canonical_path=f"/blog/{slug}",
-                extra={"slug": slug, "content": _attach_content(request)},
+                extra={
+                    "slug": slug,
+                    "content": _attach_content(request),
+                    "robots_meta": "noindex, nofollow",
+                },
             ),
             status=404,
         )
+        response["X-Robots-Tag"] = "noindex, nofollow"
+        return response
     raw_html = str(post.get("content") or "")
     safe_html = bleach.clean(
         raw_html,
@@ -411,7 +478,6 @@ def _acting_json_ld(
             "@type": "Offer",
             "price": "3000",
             "priceCurrency": "RUB",
-            "availability": "https://schema.org/InStock",
             "url": f"{origin}/acting",
         },
         "provider": {
@@ -496,7 +562,9 @@ def _acting_json_ld(
     return {
         "json_ld_course": mark_safe(json.dumps(course_schema, ensure_ascii=False)),
         "json_ld_person": mark_safe(json.dumps(person_schema, ensure_ascii=False)),
-        "json_ld_reviews": mark_safe(json.dumps(reviews_schema, ensure_ascii=False)),
+        "json_ld_reviews": (
+            mark_safe(json.dumps(reviews_schema, ensure_ascii=False)) if reviews else ""
+        ),
         "json_ld_faq": mark_safe(json.dumps(faq_schema, ensure_ascii=False)),
         "json_ld_bc": mark_safe(json.dumps(breadcrumbs_schema, ensure_ascii=False)),
     }
@@ -506,7 +574,7 @@ def course_acting(request: HttpRequest) -> HttpResponse:
     content = _attach_content(request)
     modules_url = getattr(settings, "YANDEX_MODULES_URL", "") or ""
     modules = _enrich_modules(yandex.fetch_modules(modules_url, "acting"))
-    reviews = yandex.fetch_gallery_list(settings.YANDEX_GALLERY_URL, "reviews")
+    reviews = _public_reviews(yandex.fetch_gallery_list(settings.YANDEX_GALLERY_URL, "reviews"))
     faq_raw = yandex.fetch_gallery_list(settings.YANDEX_GALLERY_URL, "faq")
     gallery = yandex.fetch_gallery_list(settings.YANDEX_GALLERY_URL, "gallery")
     blog_chunk, _ = yandex.fetch_blog_paginated(settings.YANDEX_GALLERY_URL, page=1, per_page=20)
@@ -515,14 +583,10 @@ def course_acting(request: HttpRequest) -> HttpResponse:
     acting_faq = merge_acting_seo_faq_with_api(faq_raw)
     blog = blog_chunk[:12]
 
-    phone = content.get("phone") or "+7 (999) 123-45-67"
-    address = content.get("address") or "Москва"
-    working_hours = content.get("working_hours") or "Ежедневно: 10:00 - 21:00"
-    trial_date = format_date_ru(content.get("trial_date")) if content.get("trial_date") else "25 марта 2026"
-    course_start = (
-        format_date_ru(content.get("course_start_date")) if content.get("course_start_date") else "1 апреля 2026"
-    )
-    seats_acting = seats_remaining(content.get("trial_date"), max_seats=12)
+    phone, address, working_hours, _ = _contact_details(content)
+    trial_date = format_date_ru(content.get("trial_date"))
+    course_start = format_date_ru(content.get("course_start_date"))
+    seats_acting = _explicit_seats(content.get("acting_seats_remaining"))
     gallery_script_html, gallery_has = _gallery_script("acting", gallery)
     origin = settings.SITE_CANONICAL_ORIGIN.rstrip("/")
 
@@ -569,16 +633,12 @@ def course_acting(request: HttpRequest) -> HttpResponse:
 def course_acting_probnoe(request: HttpRequest) -> HttpResponse:
     content = _attach_content(request)
     gallery = yandex.fetch_gallery_list(settings.YANDEX_GALLERY_URL, "gallery")
-    reviews = yandex.fetch_gallery_list(settings.YANDEX_GALLERY_URL, "reviews")
+    reviews = _public_reviews(yandex.fetch_gallery_list(settings.YANDEX_GALLERY_URL, "reviews"))
     _norm_rating_reviews(reviews)
-    phone = content.get("phone") or "+7 (999) 123-45-67"
-    address = content.get("address") or "Москва"
-    working_hours = content.get("working_hours") or "Ежедневно: 10:00 - 21:00"
-    trial_date = format_date_ru(content.get("trial_date")) if content.get("trial_date") else "25 марта 2026"
-    course_start = (
-        format_date_ru(content.get("course_start_date")) if content.get("course_start_date") else "1 апреля 2026"
-    )
-    seats_acting = seats_remaining(content.get("trial_date"), max_seats=12)
+    phone, address, working_hours, _ = _contact_details(content)
+    trial_date = format_date_ru(content.get("trial_date"))
+    course_start = format_date_ru(content.get("course_start_date"))
+    seats_acting = _explicit_seats(content.get("acting_seats_remaining"))
     gallery_script_html, gallery_has = _gallery_script("probnoe", gallery)
     origin = settings.SITE_CANONICAL_ORIGIN.rstrip("/")
 
@@ -643,21 +703,19 @@ def course_oratory(request: HttpRequest) -> HttpResponse:
     content = _attach_content(request)
     modules_url = getattr(settings, "YANDEX_MODULES_URL", "") or ""
     modules = _enrich_modules(yandex.fetch_modules(modules_url, "oratory"))
-    reviews = yandex.fetch_gallery_list(settings.YANDEX_GALLERY_URL, "reviews")
+    reviews = _public_reviews(yandex.fetch_gallery_list(settings.YANDEX_GALLERY_URL, "reviews"))
     gallery = yandex.fetch_gallery_list(settings.YANDEX_GALLERY_URL, "gallery")
     blog_chunk, _ = yandex.fetch_blog_paginated(settings.YANDEX_GALLERY_URL, page=1, per_page=20)
     _norm_rating_reviews(reviews)
     blog = blog_chunk[:12]
-    phone = content.get("phone") or "+7 (999) 123-45-67"
-    address = content.get("address") or "Москва"
-    working_hours = content.get("working_hours") or "Ежедневно: 10:00 - 21:00"
+    phone, address, working_hours, _ = _contact_details(content)
     oratory_trial = (
-        format_date_ru(content.get("oratory_trial_date")) if content.get("oratory_trial_date") else "27 марта 2026"
+        format_date_ru(content.get("oratory_trial_date"))
     )
     oratory_start = (
         format_date_ru(content.get("oratory_course_start_date"))
         if content.get("oratory_course_start_date")
-        else "3 апреля 2026"
+        else "дата уточняется"
     )
     gallery_script_html, gallery_has = _gallery_script("oratory", gallery)
     origin = settings.SITE_CANONICAL_ORIGIN.rstrip("/")
@@ -704,19 +762,17 @@ def course_oratory(request: HttpRequest) -> HttpResponse:
 def course_acting_cards(request: HttpRequest) -> HttpResponse:
     content = _attach_content(request)
     gallery = yandex.fetch_gallery_list(settings.YANDEX_GALLERY_URL, "gallery")
-    reviews = yandex.fetch_gallery_list(settings.YANDEX_GALLERY_URL, "reviews")
+    reviews = _public_reviews(yandex.fetch_gallery_list(settings.YANDEX_GALLERY_URL, "reviews"))
     blog_chunk, _ = yandex.fetch_blog_paginated(settings.YANDEX_GALLERY_URL, page=1, per_page=20)
     _norm_rating_reviews(reviews)
     blog = blog_chunk[:12]
-    phone = content.get("phone") or "+7 (999) 123-45-67"
-    address = content.get("address") or "Москва"
-    working_hours = content.get("working_hours") or "Ежедневно: 10:00 - 21:00"
+    phone, address, working_hours, _ = _contact_details(content)
     cards_start = (
         format_date_ru(content.get("acting_cards_start_date"))
         if content.get("acting_cards_start_date")
-        else "15 марта 2026"
+        else "дата уточняется"
     )
-    seats_cards = seats_remaining(content.get("acting_cards_start_date"), max_seats=8, min_seats=2)
+    seats_cards = _explicit_seats(content.get("acting_cards_seats_remaining"))
     gallery_script_html, gallery_has = _gallery_script("cards", gallery)
     origin = settings.SITE_CANONICAL_ORIGIN.rstrip("/")
     bc = {
@@ -837,11 +893,12 @@ def site_page(request: HttpRequest, slug: str) -> HttpResponse:
     title, desc, path = PAGE_SLUGS[slug]
     content = _attach_content(request)
     origin = settings.SITE_CANONICAL_ORIGIN.rstrip("/")
-    reviews = yandex.fetch_gallery_list(settings.YANDEX_GALLERY_URL, "reviews")
+    reviews = _public_reviews(yandex.fetch_gallery_list(settings.YANDEX_GALLERY_URL, "reviews"))
     team = yandex.fetch_gallery_list(settings.YANDEX_GALLERY_URL, "team")
     gallery = yandex.fetch_gallery_list(settings.YANDEX_GALLERY_URL, "gallery")
     blog_chunk, _ = yandex.fetch_blog_paginated(settings.YANDEX_GALLERY_URL, page=1, per_page=6)
     _norm_rating_reviews(reviews)
+    phone, address, working_hours, email = _contact_details(content)
     ctx = _ctx(
         request,
         title,
@@ -854,18 +911,21 @@ def site_page(request: HttpRequest, slug: str) -> HttpResponse:
             "team": team,
             "gallery": gallery,
             "blog": blog_chunk[:6],
-            "phone": content.get("phone") or "+7 (999) 123-45-67",
-            "email": content.get("email") or "info@school.ru",
-            "address": content.get("address") or "Москва",
-            "working_hours": content.get("working_hours") or "Ежедневно: 10:00 - 21:00",
+            "phone": phone,
+            "email": email,
+            "address": address,
+            "working_hours": working_hours,
             "telegram_url": content.get("telegram_url") or "https://t.me/meretukovbot",
             "json_ld_bc": _breadcrumb_json(origin, title.split("|")[0].strip(), path),
         },
     )
     if slug in {"settings", "metrika-goal"}:
         ctx["robots_meta"] = "noindex, nofollow"
-    return render(
+    response = render(
         request,
         "pages/site_page.html",
         ctx,
     )
+    if slug in {"settings", "metrika-goal"}:
+        response["X-Robots-Tag"] = "noindex, nofollow"
+    return response

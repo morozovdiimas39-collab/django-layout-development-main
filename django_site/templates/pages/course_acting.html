@@ -2,7 +2,7 @@
 {% block extra_head %}
 <script type="application/ld+json">{{ json_ld_course }}</script>
 <script type="application/ld+json">{{ json_ld_person }}</script>
-<script type="application/ld+json">{{ json_ld_reviews }}</script>
+{% if json_ld_reviews %}<script type="application/ld+json">{{ json_ld_reviews }}</script>{% endif %}
 <script type="application/ld+json">{{ json_ld_faq }}</script>
 <script type="application/ld+json">{{ json_ld_bc }}</script>
 {% endblock %}
@@ -22,18 +22,24 @@
         <p class="mb-3 text-base text-muted-foreground sm:text-lg md:mb-4 md:text-xl lg:text-2xl">Запишитесь на пробное занятие по актерскому мастерству</p>
         <p class="mb-6 text-sm text-muted-foreground sm:text-base md:mb-8 md:text-lg">Профессиональное обучение от режиссёра Казбека Меретукова. Преодолейте страх камеры, обретите уверенность и снимите своё кино с прослушиванием.</p>
         <div class="mb-6 flex flex-col gap-3 sm:flex-row md:mb-8 md:gap-4">
+          {% if content.trial_date %}
           <div class="flex items-center gap-2 rounded-lg bg-card/80 px-3 py-2 text-sm backdrop-blur-sm md:text-base">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 text-primary"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
             <span class="whitespace-nowrap">Пробное: {{ trial_date }}</span>
           </div>
+          {% endif %}
+          {% if content.course_start_date %}
           <div class="flex items-center gap-2 rounded-lg bg-card/80 px-3 py-2 text-sm backdrop-blur-sm md:text-base">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 text-primary"><polygon points="5 3 19 12 5 21 5 3"/></svg>
             <span class="whitespace-nowrap">Старт: {{ course_start_date }}</span>
           </div>
+          {% endif %}
+          {% if seats_acting != None %}
           <div class="flex items-center gap-2 rounded-lg bg-card/80 px-3 py-2 text-sm backdrop-blur-sm md:text-base">
             <span class="text-muted-foreground">Осталось мест на пробное:</span>
             <span class="font-semibold text-primary">{{ seats_acting }}</span>
           </div>
+          {% endif %}
         </div>
         <div class="inline-flex max-w-md flex-col gap-3">
           {% include "includes/lead_form.html" with lead_source="hero_acting" lead_course="acting" title="Запись на пробное занятие" description="Оставьте номер — перезвоним." button_text="Записаться на пробный урок" next_url=request.path %}

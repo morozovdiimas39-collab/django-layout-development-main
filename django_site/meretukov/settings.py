@@ -109,6 +109,20 @@ SITE_CANONICAL_ORIGIN = os.environ.get("SITE_CANONICAL_ORIGIN", "https://kazbek-
 APPEND_SLASH = False
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
+# Проверенные публичные контакты. Они используются только если контент-сервис
+# временно недоступен; тестовые телефоны и email посетителю не показываем.
+SITE_PHONE = os.environ.get("SITE_PHONE", "+7 (925) 319-60-44").strip()
+SITE_ADDRESS = os.environ.get(
+    "SITE_ADDRESS", "г. Москва, ул. Каланчёвская, д. 17, стр. 1"
+).strip()
+SITE_WORKING_HOURS = os.environ.get("SITE_WORKING_HOURS", "Ежедневно, 10:00–22:00").strip()
+SITE_EMAIL = os.environ.get("SITE_EMAIL", "").strip()
+
+# Счётчики уже используются историческим фронтендом проекта. Значения можно
+# отключить или заменить переменными окружения без правки шаблонов.
+YANDEX_METRIKA_ID = os.environ.get("YANDEX_METRIKA_ID", "104854671").strip()
+MAIL_RU_COUNTER_ID = os.environ.get("MAIL_RU_COUNTER_ID", "3753615").strip()
+
 # Серверные URL облака (как в src/lib/api.ts); переопределите в .env при смене функций.
 YANDEX_CONTENT_URL = os.environ.get(
     "YANDEX_CONTENT_URL", "https://functions.yandexcloud.net/d4eqrbaalbc7nhcuj3qq"

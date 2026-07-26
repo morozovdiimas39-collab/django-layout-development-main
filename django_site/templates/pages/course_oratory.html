@@ -21,12 +21,16 @@
         <p class="mb-3 text-base text-muted-foreground sm:text-lg md:mb-4 md:text-xl lg:text-2xl">Запишитесь на пробное занятие по ораторскому мастерству</p>
         <p class="mb-6 max-w-3xl text-sm text-muted-foreground sm:text-base md:mb-8 md:text-lg">Публичные выступления, голос и дикция — уверенно и без зажимов.</p>
         <div class="mb-6 flex flex-col gap-3 sm:flex-row md:mb-8 md:gap-4">
+          {% if content.oratory_trial_date %}
           <div class="flex items-center gap-2 rounded-lg bg-card/80 px-3 py-2 text-sm backdrop-blur-sm md:text-base">
             <span class="whitespace-nowrap">Пробное: {{ oratory_trial_date }}</span>
           </div>
+          {% endif %}
+          {% if content.oratory_course_start_date %}
           <div class="flex items-center gap-2 rounded-lg bg-card/80 px-3 py-2 text-sm backdrop-blur-sm md:text-base">
             <span class="whitespace-nowrap">Старт: {{ oratory_start_date }}</span>
           </div>
+          {% endif %}
         </div>
         <div class="inline-flex max-w-md flex-col gap-3">
           {% include "includes/lead_form.html" with lead_source="hero_oratory" lead_course="oratory" title="Запись на пробное" description="" button_text="Записаться" next_url=request.path %}

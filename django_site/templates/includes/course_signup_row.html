@@ -4,7 +4,7 @@
     <button type="button" onclick="document.getElementById('{{ dialog_id }}').showModal()" class="inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50">
       {{ trigger_text|default:"Записаться на курс" }}
     </button>
-    {% if trial_date_raw %}
+    {% if seats_left != None %}
     <div class="inline-flex items-center gap-2 px-4 py-3 rounded-lg font-medium text-sm bg-card/80 backdrop-blur-sm border border-border">
       <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="flex-shrink-0 text-muted-foreground" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       <span class="text-foreground">Осталось <span class="font-bold">{{ seats_left }}</span>
@@ -31,8 +31,9 @@
     <div class="space-y-2">
       <label for="phone_{{ dialog_id }}" class="text-sm leading-none">Номер телефона</label>
       <input id="phone_{{ dialog_id }}" name="phone" type="tel" required placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel"
-        class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">
+        class="flex h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">
     </div>
-    <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 h-9">Отправить заявку</button>
+    {% include "includes/lead_consent.html" %}
+    <button type="submit" class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">Отправить заявку</button>
   </form>
 </dialog>

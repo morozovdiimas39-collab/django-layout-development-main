@@ -15,7 +15,8 @@
 ## Стили (Tailwind)
 
 - В шаблонах используются **те же utility-классы**, что в Next. Токены `hsl(var(--…))` заданы в `base.html` (как в `app/globals.css`).
-- По умолчанию подключён **Tailwind CDN** с конфигом из `templates/includes/tailwind_cdn.html`; для запуска Django npm не нужен.
+- В продакшене подключён заранее собранный `static/css/tailwind.css`, без runtime CDN и компиляции стилей в браузере.
+- После изменения utility-классов пересоберите CSS: `npx tailwindcss@3.4.17 -c tailwind.django.config.cjs -i django_site/static/css/tailwind.input.css -o django_site/static/css/tailwind.css --minify`.
 
 Шаблоны добавлены в `content` в `tailwind.config.ts`, чтобы сборка подхватывала классы из `django_site/templates/**/*.html`.
 

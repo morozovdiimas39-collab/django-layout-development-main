@@ -9,4 +9,13 @@ def site_content(request):
         return {"content": {}}
     if not hasattr(request, "_content_map"):
         request._content_map = yandex.fetch_content_map(settings.YANDEX_CONTENT_URL)
-    return {"content": request._content_map}
+    content = request._content_map
+    return {
+        "content": content,
+        "site_phone": content.get("phone") or settings.SITE_PHONE,
+        "site_address": content.get("address") or settings.SITE_ADDRESS,
+        "site_working_hours": content.get("working_hours") or settings.SITE_WORKING_HOURS,
+        "site_email": content.get("email") or settings.SITE_EMAIL,
+        "yandex_metrika_id": settings.YANDEX_METRIKA_ID,
+        "mail_ru_counter_id": settings.MAIL_RU_COUNTER_ID,
+    }

@@ -21,18 +21,24 @@
         <h1 class="mb-4 text-3xl font-bold leading-tight sm:text-4xl md:mb-6 md:text-5xl lg:text-7xl">Пробное занятие по актерскому мастерству в Москве!</h1>
         <p class="mb-6 text-sm text-muted-foreground sm:text-base md:mb-8 md:text-lg">На занятии вы познакомитесь с преподавателем и группой, узнаете рабочие приёмы актёрского мастерства и поймёте, подходит ли вам формат.</p>
         <div class="mb-6 flex flex-col gap-3 sm:flex-row md:mb-8 md:gap-4">
+          {% if content.trial_date %}
           <div class="flex items-center gap-2 rounded-lg bg-card/80 px-3 py-2 text-sm backdrop-blur-sm md:text-base">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 text-primary"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
             <span class="whitespace-nowrap">Пробное: {{ trial_date }}</span>
           </div>
+          {% endif %}
+          {% if content.course_start_date %}
           <div class="flex items-center gap-2 rounded-lg bg-card/80 px-3 py-2 text-sm backdrop-blur-sm md:text-base">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 text-primary"><polygon points="5 3 19 12 5 21 5 3"/></svg>
             <span class="whitespace-nowrap">Старт курса: {{ course_start_date }}</span>
           </div>
+          {% endif %}
+          {% if seats_acting != None %}
           <div class="flex items-center gap-2 rounded-lg bg-card/80 px-3 py-2 text-sm backdrop-blur-sm md:text-base">
             <span class="text-muted-foreground">Мест на пробное:</span>
             <span class="font-semibold text-primary">{{ seats_acting }}</span>
           </div>
+          {% endif %}
         </div>
         <div class="inline-flex max-w-md flex-col gap-3">
           {% include "includes/lead_form.html" with lead_source="hero_acting_trial" lead_course="acting" title="Запись на пробное занятие" description="" button_text="Записаться на пробное занятие" next_url=request.path %}

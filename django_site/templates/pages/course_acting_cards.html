@@ -15,13 +15,21 @@
       <div class="mx-auto mb-12 max-w-4xl">
         <h1 class="mb-6 text-4xl font-bold md:text-6xl">Обучение и съёмка<br><span class="text-primary">актёрских визиток с режиссёром</span></h1>
         <p class="mb-6 text-lg text-muted-foreground md:text-xl">Режиссёр Казбек Меретуков — работа перед камерой и запись визитки в 4K.</p>
+        {% if content.acting_cards_start_date or seats_cards != None %}
         <div class="mb-8 flex justify-center">
           <div class="flex items-center gap-2 rounded-lg bg-card/80 px-4 py-2 text-sm backdrop-blur-sm">
+            {% if content.acting_cards_start_date %}
             <span>Старт: {{ acting_cards_start_date }}</span>
+            {% endif %}
+            {% if content.acting_cards_start_date and seats_cards != None %}
             <span class="text-muted-foreground">·</span>
+            {% endif %}
+            {% if seats_cards != None %}
             <span class="font-semibold text-primary">Мест: {{ seats_cards }}</span>
+            {% endif %}
           </div>
         </div>
+        {% endif %}
         <div class="mx-auto flex max-w-md flex-col items-center gap-3">
           {% include "includes/lead_form.html" with lead_source="acting_cards_hero" lead_course="acting-cards" title="Запись на съёмку" description="Оставьте номер — перезвоним." button_text="Записаться на съёмку" next_url=request.path %}
           <a href="{{ cards_tg }}" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 w-full max-w-md items-center justify-center rounded-md border border-border/50 bg-card/80 text-sm font-medium backdrop-blur-sm transition hover:bg-accent">Telegram</a>

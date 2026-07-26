@@ -12,6 +12,7 @@
       <input id="id_phone_{{ lead_source|slugify }}" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__"
         class="flex h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring sm:h-12 sm:text-base">
     </div>
+    {% include "includes/lead_consent.html" %}
     <button type="submit" class="inline-flex h-11 w-full items-center justify-center whitespace-nowrap rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-md transition-all duration-300 hover:bg-primary/90 hover:shadow-lg sm:h-12 sm:text-base">{{ button_text|default:"Отправить заявку" }}</button>
   </form>
 </div>
